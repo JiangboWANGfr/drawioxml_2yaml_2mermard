@@ -1,0 +1,78 @@
+ssn_stream:
+  DATAPATH:
+    DATAPATH_0:
+      output_bus_width: 32
+      connections:
+        bus_clock_in: "ssn_bus_clock_out"
+        bus_data_in: SSN_BUS_DATA_IN[31:0]
+        bus_data_out: SSN_BUS_DATA_OUT[31:0]
+      order:
+        op_lvl0: "OutputPipeline(id)"
+        sh_lvl1: "ScanHost(type1)"
+        sMux_lvl2:  
+            //here secondary_bus_data_in
+            core_lvl1: "AI_CORE1"
+            pp_lvl2: "pipeline(to_core1)"
+            core_lvl3: "AI_CORE2"
+            pp_lvl4: "pipeline(to_core2)"
+            pp_lvl5: "pipeline(from_core3)"
+            core_lvl6: "AI_CORE3"
+            pp_lvl7: "pipeline(from_core4)"
+            core_lvl8: "AI_CORE4"
+        rppl_lvl3: "Reciever1xPipeline(id)"  //master_data_in
+
+  INSTRUMENTS:
+    SCAN_HOST:
+      ScanHost(type1):
+        controller:
+          parent_instance: "instance_name"
+          max_scan_en_mcp: 32
+          max_edt_update_mcp: 32
+          use_clock_shaper_cell: "on"
+          support_from_scan_out_le_strobing: "off"
+        chain_groups(GPS_1):
+            input_chain_count: 3
+            output_chain_count: 3
+            support_from_scan_out_le_strobing: "off"
+        chain_groups(GPS_2):
+            input_chain_count: 3
+            output_chain_count: 3
+            support_from_scan_out_le_strobing: "off"
+        connection:
+            chain_groups(GPS_1):
+                instance: u_gps_1
+                edt_channel_in: gps_baseband_rtl1_controller_c1_edt_channels_in[1:0]
+                edt_channel_out: gps_baseband_rtl1_controller_c1_edt_channels_in[1:0]                
+            chain_groups(GPS_2):
+                instance: u_gps_2
+                edt_channel_in: gps_baseband_rtl1_controller_c1_edt_channels_in[1:0]
+                edt_channel_out: gps_baseband_rtl1_controller_c1_edt_channels_in[1:0]          
+
+    EDT:
+      int_edt:
+        longest_chain_range: "100,300"
+        scan_chain_count: 1000
+        separate_control_data_channels: "on"
+        compactor:
+          pipeline_logic_levels_in_compactor: 2
+        shift_power_options:
+          present: "on"
+          full_control: "off"
+          min_switching_threshold_percentage: 10
+        connection:
+          mode_enable: 2
+          ssh_chain_group: "edt"
+
+      ext_edt:
+        longest_chain_range: "50,150"
+        scan_chain_count: 100
+        separate_control_data_channels: "off"
+        compactor:
+          pipeline_logic_levels_in_compactor: 2
+        shift_power_options:
+          present: "on"
+          full_control: "off"
+          min_switching_threshold_percentage: 10
+        connection:
+          mode_enable: 2
+          ssh_chain_group: "edt"

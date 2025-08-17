@@ -1,0 +1,64 @@
+MGC_REPAIR_INS_SPEC:
+    BISR_CONTROLLER1:
+        MBIST_REPAIR_CLK: u_repair_clock/Y
+        MBIST_REPAIR_TRIGER_SOURCE: u_repair_trigger/Y 
+        MBIST_REPAIR_BISR_DONE: u_dfx_bisr_done/A
+        MBIST_REPAIR_BISR_PASS: u_dfx_bisr_go/A
+        CONTROLLER:
+           REPAIR_METHOD: hard
+           FAST_BISR_LOADING: false
+           MAX_FUSEBOX_PROGRAM_SESSION: 1
+        EFUSE:
+           NUMBER_OF_EFUSE_FOR_REPAIR: 1024
+           NUMBER_OF_EFUSE: 1024
+           FUSEBOX_DEFINES: "FUSEBOX_MODULE=TEF07F64X32HD18_PHRM WORDS64 TWENTYMHZ FUSEBOXADDRESSBITS=10 TESTROWSCOLUMNS REDEUNDANCYBITS READBUFFER DOUBLEBIT BADFUSEDETECTOR"
+        BISR_CONTROLLER_POWER_DOMAIN_OPTIONS:
+           POWER_DOMAIN_PRIORITY_ORDER: pd_block_inst1_pdg_en, pd_block_inst2_pdg_en
+           POWER_DOMAIN_LIST:
+             pd_block_inst1_pdg_en:
+               enable_from_pmu_connection: u_dfx_pdg_en1/Y
+             pd_block_inst2_pdg_en:
+               enable_from_pmu_connection: u_dfx_pdg_en2/Y 
+MGC_IJTAG_INS_SPEC:
+  TAP1:
+    TAP_PORTS_ATTRIBUTE:
+      MBIST_CHIP_IJTAG_TDI:  GPIO1
+      MBIST_CHIP_IJTAG_TMS:  GPIO2
+      MBIST_CHIP_IJTAG_TCK:  GPIO3
+      MBIST_CHIP_IJTAG_TRST: GPIO4
+      MBIST_CHIP_IJTAG_TDO:  GPIO5
+    TAP_PORTS:
+      MBIST_CHIP_IJTAG_TDI: GPIO1
+      MBIST_CHIP_IJTAG_TMS: GPIO2
+      MBIST_CHIP_IJTAG_TCK: GPIO3
+      MBIST_CHIP_IJTAG_TRST: GPIO4
+      MBIST_CHIP_IJTAG_TDO: GPIO5
+    TAP_INTERFACE:
+      MBIST_CHIP_IJTAG_TCK: u_dfx_tck_persistent_buf_inst/Y
+      MBIST_CHIP_IJTAG_TMS: u_dfx_tms_persistent_buf_inst/Y
+      MBIST_CHIP_IJTAG_TDI: u_dfx_tdi_persistent_buf_inst/Y
+      MBIST_CHIP_IJTAG_TRST: u_dfx_trstn_persistent_buf_inst/Y
+      MBIST_CHIP_IJTAG_TDO: u_dfx_tdo_persistent_buf_inst/A
+      MBIST_CHIP_IJTAG_TDO_EN: u_dfx_tdo_en_persistent_buf_inst/A
+      MBIST_CHIP_IJTAG_TDO_EN_POLARITY: active_high
+  TAP2:
+    TAP_PORTS_ATTRIBUTE:
+      MBIST_CHIP_IJTAG_TDI: GPIO21
+      MBIST_CHIP_IJTAG_TMS: GPIO22
+      MBIST_CHIP_IJTAG_TCK: GPIO23
+      MBIST_CHIP_IJTAG_TRST: GPIO24
+      MBIST_CHIP_IJTAG_TDO: GPIO25      
+    TAP_PORTS:
+      MBIST_CHIP_IJTAG_TDI: GPIO21
+      MBIST_CHIP_IJTAG_TMS: GPIO22
+      MBIST_CHIP_IJTAG_TCK: GPIO23
+      MBIST_CHIP_IJTAG_TRST: GPIO24
+      MBIST_CHIP_IJTAG_TDO: GPIO25    
+    TAP_INTERFACE:
+      MBIST_CHIP_IJTAG_TCK: u_dfx_tck_persistent_buf_inst1/Y
+      MBIST_CHIP_IJTAG_TMS: u_dfx_tms_persistent_buf_inst1/Y
+      MBIST_CHIP_IJTAG_TDI: u_dfx_tdi_persistent_buf_inst1/Y
+      MBIST_CHIP_IJTAG_TRST: u_dfx_trstn_persistent_buf_inst1/Y
+      MBIST_CHIP_IJTAG_TDO: u_dfx_tdo_persistent_buf_inst1/A
+      MBIST_CHIP_IJTAG_TDO_EN: u_dfx_tdo_en_persistent_buf_inst1/A
+      MBIST_CHIP_IJTAG_TDO_EN_POLARITY: active_high      
