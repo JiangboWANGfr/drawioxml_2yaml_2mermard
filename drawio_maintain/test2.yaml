@@ -22,13 +22,14 @@ ssn_stream:
         sh_lvl1:  ScanHost(type1)
         sMux_lvl2:
           name:  Multiplexer(id)
-          sub_core_lvl1:  AI_CORE1
-          pp_lvl2:  pipeline(to_core1)
-          sub_core_lvl3:  AI_CORE2
-          pp_lvl4:  pipeline(to_core2)
-          sub_core_lvl5:  AI_CORE3
-          pp_lvl6:  pipeline(from_core4)
-          sub_core_lvl7:  AI_CORE4
+          secondary:
+            sub_core_lvl1:  AI_CORE1
+            pp_lvl2:  pipeline(to_core1)
+            sub_core_lvl3:  AI_CORE2
+            pp_lvl4:  pipeline(to_core2)
+            sub_core_lvl5:  AI_CORE3
+            pp_lvl6:  pipeline(from_core4)
+            sub_core_lvl7:  AI_CORE4
         rppl_lvl3:  Receiver1xPipeline(id)
     DATAPATH_2:
       output_bus_width:  32
@@ -51,16 +52,20 @@ ssn_stream:
         sh_lvl1:  ScanHost(x)
         sMux_lvl2:
           name:  Multiplexer(from_blk1)
-          ext_core_lvl1:  blk1
-          pp_lvl2:  pipeline(to_blk1)
-          smux_lvl3:
-            name:  Multiplexer(from_blk2)
-            ext_core_lvl1:  blk2
-            smux_lvl2:
-              name:  Multiplexer(from_blk22222)
-              sub_core_lvl1:  AI_CORE22222
-              ext_core_lvl2:  blk2222
-              pp_lvl3:  pipeline(to_blk222222)
+          secondary:
+            ext_core_lvl1:  blk1
+            pp_lvl2:  pipeline(to_blk1)
+            smux_lvl3:
+              name:  Multiplexer(from_blk2)
+              secondary:
+                ext_core_lvl1:  blk2
+                smux_lvl2:
+                  name:  Multiplexer(from_blk22222)
+                  secondary:
+                    ext_core_lvl1:  blk2222
+                    pp_lvl2:  pipeline(to_blk222222)
+                  master:
+                    sub_core_lvl1:  AI_CORE22222
         rppl_lvl3:  Receiver1xPipeline(x)
     DATAPATH_4:
       output_bus_width:  32
@@ -73,11 +78,13 @@ ssn_stream:
         sh_lvl1:  ScanHost(y)
         sMux_lvl2:
           name:  Multiplexer(from_blk3)
-          ext_core_lvl1:  blk3
+          secondary:
+            ext_core_lvl1:  blk3
         pp_lvl3:  pipeline(to_blk3)
         sMux_lvl4:
           name:  Multiplexer(from_blk4)
-          ext_core_lvl1:  blk4
+          secondary:
+            ext_core_lvl1:  blk4
         pp_lvl5:  pipeline(to_blk4)
         rppl_lvl6:  Receiver1xPipeline(y)
     DATAPATH_5:
@@ -104,30 +111,35 @@ ssn_stream:
         sh_lvl1:  ScanHost(type1)
         sMux_lvl2:
           name:  Multiplexer(from_cpu_cluster)
-          pp_lvl1:  pipeline(to_cpu_cluster)
-          ext_core_lvl2:  CPU_CLUSTER
-          pp_lvl3:  pipeline(to_cpu_cluster)
-        pp_lvl3:  pipeline(to_cpu_cluster)
-        pp_lvl4:  dddd
-        ext_core_lvl5:  PHY_SUB
-        pp_lvl6:  pipeline(to_phy_sub)
-        sMux_lvl7:
+          secondary:
+            ext_core_lvl1:  CPU_CLUSTER
+            pp_lvl2:  pipeline(to_cpu_cluster2)
+          master:
+            pp_lvl1:  pipeline(to_cpu_cluster1)
+        pp_lvl3:  dddd
+        ext_core_lvl4:  PHY_SUB
+        pp_lvl5:  pipeline(to_phy_sub)
+        sMux_lvl6:
           name:  Multiplexer(from_ddr)
-          ext_core_lvl1:  DDR
-          pp_lvl2:  pipeline(to_ddr)
-        sMux_lvl8:
+          secondary:
+            ext_core_lvl1:  DDR
+            pp_lvl2:  pipeline(to_ddr)
+        sMux_lvl7:
           name:  Multiplexer(from_psp_sub)
-          ext_core_lvl1:  PSP_SUB
-          pp_lvl2:  pipeline(to_psp_sub)
-        sMux_lvl9:
+          secondary:
+            ext_core_lvl1:  PSP_SUB
+            pp_lvl2:  pipeline(to_psp_sub)
+        sMux_lvl8:
           name:  Multiplexer(from_hperi)
-          ext_core_lvl1:  HPERI
-          pp_lvl2:  pipeline(to_hperi)
-        sMux_lvl10:
+          secondary:
+            ext_core_lvl1:  HPERI
+            pp_lvl2:  pipeline(to_hperi)
+        sMux_lvl9:
           name:  Multiplexer(from_aon)
-          ext_core_lvl1:  AON
-          pp_lvl2:  pipeline(to_aon)
-        rppl_lvl11:  Receiver1xPipeline(id1)
+          secondary:
+            ext_core_lvl1:  AON
+            pp_lvl2:  pipeline(to_aon)
+        rppl_lvl10:  Receiver1xPipeline(id1)
   INSTRUMENTS:
     EDT:
       INT_EDT:
