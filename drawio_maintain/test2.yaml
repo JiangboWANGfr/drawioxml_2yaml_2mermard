@@ -1,0 +1,328 @@
+#yaml:  DFT_SPEC
+ssn_stream:
+  DATAPATH:
+    DATAPATH_0:
+      output_bus_width:  32
+      connections:
+        bus_clock_in:  ssn_bus_clock_out1
+        bus_data_in:  SSN_BUS_DATA_IN1[31:0]
+        bus_data_out:  SSN_BUS_DATA_OUT1[31:0]
+      order:
+        op_lvl0:  OutputPipeline(id1)
+        sh_lvl1:  ScanHost(type2)
+        rppl_lvl2:  Receiver1xPipeline(id1)
+    DATAPATH_1:
+      output_bus_width:  32
+      connections:
+        bus_clock_in:  ssn_bus_clock_out
+        bus_data_in:  SSN_BUS_DATA_IN[31:0]
+        bus_data_out:  SSN_BUS_DATA_OUT[31:0]
+      order:
+        op_lvl0:  OutputPipeline(id)
+        sh_lvl1:  ScanHost(type1)
+        sMux_lvl2:
+          name:  Multiplexer(id)
+          sub_core_lvl1:  AI_CORE1
+          pp_lvl2:  pipeline(to_core1)
+          sub_core_lvl3:  AI_CORE2
+          pp_lvl4:  pipeline(to_core2)
+          sub_core_lvl5:  AI_CORE3
+          pp_lvl6:  pipeline(from_core4)
+          sub_core_lvl7:  AI_CORE4
+        rppl_lvl3:  Receiver1xPipeline(id)
+    DATAPATH_2:
+      output_bus_width:  32
+      connections:
+        bus_clock_in:  ssn_bus_clock_out1
+        bus_data_in:  SSN_BUS_DATA_IN2[31:0]
+        bus_data_out:  SSN_BUS_DATA_OUT2[31:0]
+      order:
+        bfd_lvl0:  BFD(id1)
+        sh_lvl1:  ScanHost(id3)
+        bfm_lvl2:  BFM(id1)
+    DATAPATH_3:
+      output_bus_width:  32
+      connections:
+        bus_clock_in:  ssn_bus_clock_out
+        bus_data_in:  SSN_BUS_DATA_INx[31:0]
+        bus_data_out:  SSN_BUS_DATA_OUTx[31:0]
+      order:
+        op_lvl0:  OutputPipeline(x)
+        sh_lvl1:  ScanHost(x)
+        sMux_lvl2:
+          name:  Multiplexer(from_blk1)
+          ext_core_lvl1:  blk1
+          pp_lvl2:  pipeline(to_blk1)
+          smux_lvl3:
+            name:  Multiplexer(from_blk2)
+            ext_core_lvl1:  blk2
+            smux_lvl2:
+              name:  Multiplexer(from_blk22222)
+              sub_core_lvl1:  AI_CORE22222
+              ext_core_lvl2:  blk2222
+              pp_lvl3:  pipeline(to_blk222222)
+        rppl_lvl3:  Receiver1xPipeline(x)
+    DATAPATH_4:
+      output_bus_width:  32
+      connections:
+        bus_clock_in:  ssn_bus_clock_out
+        bus_data_in:  SSN_BUS_DATA_INy[31:0]
+        bus_data_out:  SSN_BUS_DATA_OUTy[31:0]
+      order:
+        op_lvl0:  OutputPipeline(y)
+        sh_lvl1:  ScanHost(y)
+        sMux_lvl2:
+          name:  Multiplexer(from_blk3)
+          ext_core_lvl1:  blk3
+        pp_lvl3:  pipeline(to_blk3)
+        sMux_lvl4:
+          name:  Multiplexer(from_blk4)
+          ext_core_lvl1:  blk4
+        pp_lvl5:  pipeline(to_blk4)
+        rppl_lvl6:  Receiver1xPipeline(y)
+    DATAPATH_5:
+      output_bus_width:  32
+      connections:
+        bus_clock_in:  ssn_bus_clock_out1
+        bus_data_in:  SSN_BUS_DATA_INm[31:0]
+        bus_data_out:  SSN_BUS_DATA_OUTm[31:0]
+      order:
+        fifo_lvl0:  FIFO(m1)
+        pp_lvl1:  pipeline(m1)
+        sh_lvl2:  ScanHost(m1)
+        fifo_lvl3:  FIFO(m2)
+        pp_lvl4:  pipeline(m2)
+        fifo_lvl5:  FIFO(m3)
+  INSTRUMENTS:
+    EDT:
+      INT_EDT:
+        ShiftPowerOptions:
+          present:  on
+          full_control:  off
+          min_switching_threshold_percentage:  10
+        Compactor:
+          pipeline_logic_levels_in_compactor:  2
+        Connection:
+          mode_enable:  2
+          ssh_chain_group:  edt
+          EdtChannelsIn3_1:
+            insert_lockup_cell:  on
+            InputPipelineStage:
+              parent_instance:  block1
+          EdtChannelsOut3_1:
+            insert_lockup_cell:  on
+            OutputPipelineStage:
+              parent_instance:  block1
+        Controller:
+          separate_control_data_channels:  on
+          scan_chain_count:  1000
+          longest_chain_range:  100, 300
+          input_channel_count:  3
+          output_channel_count:  3
+      EXT_EDT:
+        ShiftPowerOptions:
+          present:  on
+          full_control:  off
+          min_switching_threshold_percentage:  10
+        Compactor:
+          pipeline_logic_levels_in_compactor:  2
+        Controller:
+          separate_control_data_channels:  off
+          scan_chain_count:  100
+          longest_chain_range:  50,150
+        Connection:
+          mode_enable:  2
+          ssh_chain_group:  edt
+          EdtChannelsIn3_1:
+            insert_lockup_cell:  on
+            InputPipelineStage:
+              parent_instance:  block1
+          EdtChannelsOut3_1:
+            insert_lockup_cell:  on
+            OutputPipelineStage:
+              parent_instance:  block1
+    SCAN_HOST:
+      ScanHost(type1):
+        Controller:
+          parent_instance:  instance_name
+          max_scan_en_mcp:  32
+          max_edt_update_mcp:  32
+          use_clock_shaper_cell:  on
+          support_from_scan_out_le_strobing:  off
+        chain_groups(GPS_1):
+          input_chain_count:  2
+          output_chain_count:  2
+          support_from_scan_out_le_strobing:  off
+        chain_groups(GPS_2):
+          input_chain_count:  2
+          output_chain_count:  2
+          support_from_scan_out_le_strobing:  off
+        Connection:
+          scan_en:  gps_1/scan_en, gps_2/scan_en
+          edt_update:  gps_2/edt_update, gps_2/edt_update
+          test_clock:  gps_1/test_clock, gps_2/test_clock
+          chain_groups(GPS_1):
+            to_scan_in:  gps_baseband_rtl1_controller_c1_edt_channels_in[1:0]
+            from_scan_out:  gps_baseband_rtl1_controller_c1_edt_channels_out[1:0]
+            instance:  u_gps_1
+          chain_groups(GPS_2):
+            to_scan_in:  gps_baseband_rtl1_controller_c1_edt_channels_in[1:0]
+            from_scan_out:  gps_baseband_rtl1_controller_c1_edt_channels_out[1:0]
+            instance:  u_gps_2
+      ScanHost(type2):
+        OnChipCompareMode:
+          present:  on
+          sticky_status_resolution:  ssh
+          status_groups:  128
+        Controller:
+          parent_instance:  instance_name
+          max_scan_en_mcp:  32
+          max_edt_update_mcp:  32
+          use_clock_shaper_cell:  on
+          support_from_scan_out_le_strobing:  off
+        chain_groups(PROCESSOR_1):
+          input_chain_count:  3
+          output_chain_count:  2
+          support_from_scan_out_le_strobing:  off
+        Connection:
+          scan_en:  processor_1/scan_en
+          edt_update:  processor_1/edt_update
+          test_clock:  processor_1/test_clock
+          chain_groups(PROCESSOR_1):
+            to_scan_in:  processor_rtl1_controller_c1_edt_channels_in[2:0]
+            from_scan_out:  processor_rtl1_controller_c1_edt_channels_out[1:0]
+            instance:  u_processor_1
+      ScanHost(id3):
+        OnChipCompareMode:
+          present:  on
+          sticky_status_resolution:  ssh
+          status_groups:  128
+        Controller:
+          parent_instance:  instance_name
+          max_scan_en_mcp:  32
+          max_edt_update_mcp:  32
+          use_clock_shaper_cell:  on
+          support_from_scan_out_le_strobing:  off
+        chain_groups(PROCESSOR_1):
+          input_chain_count:  3
+          output_chain_count:  2
+          support_from_scan_out_le_strobing:  off
+        Connection:
+          scan_en:  processor_1/scan_en
+          edt_update:  processor_1/edt_update
+          test_clock:  processor_1/test_clock
+          chain_groups(PROCESSOR_1):
+            to_scan_in:  processor_rtl1_controller_c1_edt_channels_in[2:0]
+            from_scan_out:  processor_rtl1_controller_c1_edt_channels_out[1:0]
+            instance:  u_processor_1
+      ScanHost(x):
+        Controller:
+          parent_instance:  instance_name
+          max_scan_en_mcp:  32
+          max_edt_update_mcp:  32
+          use_clock_shaper_cell:  on
+          support_from_scan_out_le_strobing:  off
+        chain_groups(GPS_1):
+          input_chain_count:  2
+          output_chain_count:  2
+          support_from_scan_out_le_strobing:  off
+        chain_groups(GPS_2):
+          input_chain_count:  2
+          output_chain_count:  2
+          support_from_scan_out_le_strobing:  off
+        Connection:
+          scan_en:  gps_1/scan_en, gps_2/scan_en
+          edt_update:  gps_2/edt_update, gps_2/edt_update
+          test_clock:  gps_1/test_clock, gps_2/test_clock
+          chain_groups(GPS_1):
+            to_scan_in:  gps_baseband_rtl1_controller_c1_edt_channels_in[1:0]
+            from_scan_out:  gps_baseband_rtl1_controller_c1_edt_channels_out[1:0]
+            instance:  u_gps_1
+          chain_groups(GPS_2):
+            to_scan_in:  gps_baseband_rtl1_controller_c1_edt_channels_in[1:0]
+            from_scan_out:  gps_baseband_rtl1_controller_c1_edt_channels_out[1:0]
+            instance:  u_gps_2
+      ScanHost(y):
+        Controller:
+          parent_instance:  instance_name
+          max_scan_en_mcp:  32
+          max_edt_update_mcp:  32
+          use_clock_shaper_cell:  on
+          support_from_scan_out_le_strobing:  off
+        chain_groups(GPS_1):
+          input_chain_count:  2
+          output_chain_count:  2
+          support_from_scan_out_le_strobing:  off
+        chain_groups(GPS_2):
+          input_chain_count:  2
+          output_chain_count:  2
+          support_from_scan_out_le_strobing:  off
+        Connection:
+          scan_en:  gps_1/scan_en, gps_2/scan_en
+          edt_update:  gps_2/edt_update, gps_2/edt_update
+          test_clock:  gps_1/test_clock, gps_2/test_clock
+          chain_groups(GPS_1):
+            to_scan_in:  gps_baseband_rtl1_controller_c1_edt_channels_in[1:0]
+            from_scan_out:  gps_baseband_rtl1_controller_c1_edt_channels_out[1:0]
+            instance:  u_gps_1
+          chain_groups(GPS_2):
+            to_scan_in:  gps_baseband_rtl1_controller_c1_edt_channels_in[1:0]
+            from_scan_out:  gps_baseband_rtl1_controller_c1_edt_channels_out[1:0]
+            instance:  u_gps_2
+      ScanHost(m1):
+        OnChipCompareMode:
+          present:  on
+          sticky_status_resolution:  ssh
+          status_groups:  128
+        Controller:
+          parent_instance:  instance_name
+          max_scan_en_mcp:  32
+          max_edt_update_mcp:  32
+          use_clock_shaper_cell:  on
+          support_from_scan_out_le_strobing:  off
+        chain_groups(PROCESSOR_1):
+          input_chain_count:  3
+          output_chain_count:  2
+          support_from_scan_out_le_strobing:  off
+        Connection:
+          scan_en:  processor_1/scan_en
+          edt_update:  processor_1/edt_update
+          test_clock:  processor_1/test_clock
+          chain_groups(PROCESSOR_1):
+            to_scan_in:  processor_rtl1_controller_c1_edt_channels_in[2:0]
+            from_scan_out:  processor_rtl1_controller_c1_edt_channels_out[1:0]
+            instance:  u_processor_1
+    BFM:
+      BFM(id1):
+        Controller:
+          use_clock_shaper_cell:  on
+          frequency_ratio:  2
+    BFD:
+      BFD(id1):
+        Controller:
+          use_clock_shaper_cell:  on
+          frequency_ratio:  2
+    FIFO:
+      FIFO(m2):
+        Controller:
+          use_clock_shaper_cell:  on
+          frequency_ratio:  2
+        Connections:
+          bus_out_clock_in:  fifo_m2_out_clock
+      FIFO(m1):
+        Controller:
+          use_clock_shaper_cell:  on
+          frequency_ratio:  2
+          input_retimed:  on
+          in_clock_to_out_clock_skew:  delayed_only
+          in_clock_to_out_clock_skew_programmable:  on
+        Connections:
+          bus_out_clock_in:  fifo_m1_out_clock
+          bus_in_clock_in:  fifo_in_clock
+      FIFO(m3):
+        Controller:
+          use_clock_shaper_cell:  on
+          frequency_ratio:  2
+        Connections:
+          bus_out_clock_in:  fifo_out_clock
+          bus_in_clock_in:  fifo_in_clock

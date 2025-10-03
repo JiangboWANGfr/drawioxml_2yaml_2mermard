@@ -1,0 +1,55 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/28.0.6 Chrome/138.0.7204.100 Electron/37.2.3 Safari/537.36" version="28.0.7">
+  <diagram name="Page-1" id="FcxsPjiGUBl3KSgw2wSh">
+    <mxGraphModel dx="1234" dy="915" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <object label="&lt;span style=&quot;text-wrap-mode: nowrap;&quot;&gt;SCANHOST&lt;/span&gt;" dfts_type="scanhost" id="_mA2YIOBL4W1pcpws8D0-1">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+            <mxGeometry x="340" y="320" width="120" height="60" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;span style=&quot;text-wrap-mode: nowrap;&quot;&gt;INT_EDT&lt;/span&gt;" dfts_type="int_edt" id="_mA2YIOBL4W1pcpws8D0-2">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+            <mxGeometry x="290" y="510" width="120" height="60" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;span style=&quot;text-wrap-mode: nowrap;&quot;&gt;EXT_EDT&lt;/span&gt;" dfts_type="ext_ext" id="_mA2YIOBL4W1pcpws8D0-3">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+            <mxGeometry x="440" y="510" width="120" height="60" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="OutputPipeline" dfts_type="output_pipeline" id="_mA2YIOBL4W1pcpws8D0-4">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+            <mxGeometry x="280" y="620" width="120" height="60" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="BFD" dfts_type="bfd" id="_mA2YIOBL4W1pcpws8D0-5">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+            <mxGeometry x="440" y="620" width="120" height="60" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="BFM" dfts_type="bfm" id="_mA2YIOBL4W1pcpws8D0-6">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+            <mxGeometry x="370" y="740" width="120" height="60" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;font&gt;&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;SSN_BUS_DATA_IN&lt;/font&gt;" dfts_type="ssn_bus_data_in" id="_mA2YIOBL4W1pcpws8D0-8">
+          <mxCell style="shape=offPageConnector;whiteSpace=wrap;html=1;direction=south;flipH=0;" parent="1" vertex="1">
+            <mxGeometry x="530" y="730" width="160" height="40" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;font&gt;SSN_BUS_DATA_OUT&amp;nbsp; &amp;nbsp; &amp;nbsp;&amp;nbsp;&lt;/font&gt;" dfts_type="ssn_bus_data_out" id="_mA2YIOBL4W1pcpws8D0-9">
+          <mxCell style="shape=offPageConnector;whiteSpace=wrap;html=1;direction=south;flipH=1;" parent="1" vertex="1">
+            <mxGeometry x="540" y="810" width="160" height="40" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="SMUX" dfts_type="smux" id="r3-gK2B2US3CiVIRzRh7-1">
+          <mxCell style="verticalLabelPosition=middle;verticalAlign=middle;html=1;shape=trapezoid;perimeter=trapezoidPerimeter;whiteSpace=wrap;size=0.23;arcSize=10;flipV=1;labelPosition=center;align=center;rotation=0;direction=south;" parent="1" vertex="1">
+            <mxGeometry x="130" y="450" width="60" height="100" as="geometry" />
+          </mxCell>
+        </object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

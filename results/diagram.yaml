@@ -1,0 +1,47 @@
+#yaml: DFT_SPEC
+MGC_SCAN_DATA_SPEC:
+  DATAPATH:
+    DATAPATH_0:
+      output_bus_width: 32
+      connections:
+        bus_clock_in: ssn_bus_clock_out1
+        bus_data_in: SSN_BUS_DATA_IN1[31:0]
+        bus_data_out: SSN_BUS_DATA_OUT1[31:0]
+      order:
+        op_lvl0: OutputPipeline(id)
+        sh_lvl1: ScanHost(type1)
+        rppl_lvl2: Receiver1xPipeline(id)
+  INSTRUMENTS:
+    EDT:
+      int_edt:
+        ShiftPowerOptions:
+          present: on
+          full_control: off
+          min_switching_threshold_percentage: 5
+        Compactor:
+          pipeline_logic_levels_in_compactor: 2
+        Controller:
+          separate_control_data_channels: on
+          scan_chain_count: 1000
+          longest_chain_range: 100, 300
+          input_channel_count: 10
+          output_channel_count: 10
+      ext_edt:
+        ShiftPowerOptions:
+          present: on
+          full_control: off
+          min_switching_threshold_percentage: 5
+        Compactor:
+          pipeline_logic_levels_in_compactor: 2
+        Controller:
+          separate_control_data_channels: off
+          scan_chain_count: 100
+          longest_chain_range: 50,150
+    SCAN_HOST:
+      ScanHost(type1):
+        Controller:
+          parent_instance: instance_name
+          max_scan_en_mcp: 32
+          max_edt_update_mcp: 32
+          use_clock_shaper_cell: on
+          support_from_scan_out_le_strobing: off

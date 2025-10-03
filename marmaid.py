@@ -225,6 +225,7 @@ def build_mermaid(xml_path: str, direction: str = "LR") -> str:
         if members:
             subgraphs.append((oid, title, members))
             inside_subgraph.update(members)
+            
 
     # -------- 3) 输出 Mermaid 文本
     out: List[str] = []

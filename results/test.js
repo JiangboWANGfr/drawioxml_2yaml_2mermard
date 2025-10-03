@@ -1,0 +1,1 @@
+<mxGraphModel><root><mxCell id="0" /><mxCell id="1" parent="0" /><object label="&lt;span style=&quot;text-wrap-mode: nowrap;&quot;&gt;SCANHOST&lt;/span&gt;" dfts_type="scanhost" id="2"><mxCell style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="340" y="320" width="120" height="60" as="geometry" /></mxCell></object></root></mxGraphModel>
