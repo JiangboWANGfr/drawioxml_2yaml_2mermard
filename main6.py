@@ -1,14 +1,14 @@
+from typing import Dict, Any, List, Tuple, Optional, Set
+import sys
 import xml.etree.ElementTree as ET
 import re
 import html
 from collections import defaultdict, deque
 from typing import Optional, Dict, List, Tuple, Any
 
-# -----------------------------
+# --------------------------------------------------------------------------------------
 # Utils
-# -----------------------------
-
-
+# --------------------------------------------------------------------------------------
 def strip_html(s: Optional[str]) -> str:
     if not s:
         return ""
@@ -39,8 +39,6 @@ def strip_html(s: Optional[str]) -> str:
     txt = re.sub(r"\n{2,}", "\n", txt)
     return txt.strip()
 
-
-
 def to_int_if_possible(v: str) -> Any:
     vv = v.strip()
     # try [msb:lsb] width
@@ -57,7 +55,6 @@ def to_int_if_possible(v: str) -> Any:
             pass
     return vv
 
-
 def _trim_unmatched_quotes(v: str) -> str:
     v = v.strip()
     # remove a single leading or trailing solitary quote
@@ -66,7 +63,6 @@ def _trim_unmatched_quotes(v: str) -> str:
     if len(v) >= 1 and v[-1] in ('"', "'") and (len(v) == 1 or v.count(v[-1]) % 2 == 1):
         v = v[:-1]
     return v.strip()
-
 
 def _sanitize_value_quotes(v: str) -> str:
     """去外层成对引号，再清开/闭的孤儿引号；兼容弯引号。"""
@@ -90,7 +86,6 @@ def _sanitize_value_quotes(v: str) -> str:
         v = ""
     return v
 
-
 def parse_kv_lines(lines: List[str]) -> Dict[str, Any]:
     out: Dict[str, Any] = {}
     for raw in lines:
@@ -106,9 +101,6 @@ def parse_kv_lines(lines: List[str]) -> Dict[str, Any]:
         out[k] = to_int_if_possible(v)
     return out
 
-
-
-
 def split_panel(text: str) -> Tuple[str, List[str]]:
     """Return (title, kv_lines). Title is the first non-empty line after stripping HTML."""
     t = strip_html(text)
@@ -118,11 +110,9 @@ def split_panel(text: str) -> Tuple[str, List[str]]:
         return "", []
     return parts[0], parts[1:]
 
-
-# -----------------------------
+# --------------------------------------------------------------------------------------
 # Graph build
-# -----------------------------
-
+# --------------------------------------------------------------------------------------
 def parse_graph(xml_path: str):
     tree = ET.parse(xml_path)
     root = tree.getroot()
@@ -221,14 +211,11 @@ def parse_graph(xml_path: str):
         "get_node_attr": get_node_attr,
     }
 
-
-# -----------------------------
+# --------------------------------------------------------------------------------------
 # TAP (kept from earlier version)
-# -----------------------------
+# --------------------------------------------------------------------------------------
 SIGS_PRIMARY = ["TDI", "TMS", "TCK", "TRST", "TDO"]
 SIGS_WITH_EN = SIGS_PRIMARY + ["TDO_EN"]
-
-
 def parse_taps(ctx) -> Dict[str, Dict]:
     objects_by_id = ctx["objects_by_id"]
     cells_by_id = ctx["cells_by_id"]
@@ -355,12 +342,10 @@ def parse_taps(ctx) -> Dict[str, Dict]:
     return out_per_tap
 
 
-# -----------------------------
+# --------------------------------------------------------------------------------------
 # EDT / ScanHost (INSTRUMENTS)
-# -----------------------------
-# -----------------------------
 # helpers for dynamic panels
-# -----------------------------
+# --------------------------------------------------------------------------------------
 def _panel_title(cell_value: Optional[str]) -> str:
     """HTML -> title (第一行非空文本)；保留原字面（区分大小写），用于当作 key。"""
     title, _ = split_panel(cell_value or "")
@@ -372,12 +357,10 @@ def _panel_kv(cell_value: Optional[str]) -> Dict[str, Any]:
     _, kv_lines = split_panel(cell_value or "")
     return parse_kv_lines(kv_lines)
 
-# -----------------------------
+# --------------------------------------------------------------------------------------
 # EDT / ScanHost (INSTRUMENTS)  — DYNAMIC
-# -----------------------------
-# ---------- 公共：收集一个父对象下的“面板” ----------
-
-
+# 公共：收集一个父对象下的“面板” 
+# --------------------------------------------------------------------------------------
 def _collect_panels(children_by_parent, oid: str) -> Tuple[Dict[str, Dict[str, Any]], Dict[str, str]]:
     """返回 (panels, id2title)。
     panels: {title -> {k:v}}  只保留存在 k=v 的面板
@@ -401,7 +384,6 @@ def _collect_panels(children_by_parent, oid: str) -> Tuple[Dict[str, Dict[str, A
             for k, v in payload.items():
                 panels[title].setdefault(k, v)
     return panels, id2title
-
 
 def _build_hierarchy_by_edges(panels: Dict[str, Dict[str, Any]],
                               id2title: Dict[str, str],
@@ -448,18 +430,18 @@ def _build_hierarchy_by_edges(panels: Dict[str, Dict[str, Any]],
         nested[r] = build_node(r, set())
     return nested
 
-
-# -------- BISR: helpers --------
-
+# --------------------------------------------------------------------------------------
+# BISR: helpers 
+# --------------------------------------------------------------------------------------
 def _norm_list_from_value(v: str):
     # 拆逗号/空白，去掉包裹引号
     s = _sanitize_value_quotes(str(v))
     parts = [p.strip() for p in re.split(r"[,\s]+", s) if p.strip()]
     return parts
 
-
-# -------- BISR: main --------
-
+# --------------------------------------------------------------------------------------
+# BISR: main 
+# --------------------------------------------------------------------------------------
 def parse_all_bisr(ctx) -> Dict[str, Dict[str, Any]]:
     objects_by_id = ctx["objects_by_id"]
     children_by_parent = ctx["children_by_parent"]
@@ -644,236 +626,726 @@ def nest_panels_by_arrows(parent_oid: str,
     return entry
 
 
-def parse_edt_and_scanhost(ctx) -> Dict[str, Dict]:
+# --------------------------------------------------------------------------------------
+# parse instruments 
+# --------------------------------------------------------------------------------------
+def parse_instruments(ctx) -> Dict[str, Dict]:
     objects_by_id = ctx["objects_by_id"]
     children_by_parent = ctx["children_by_parent"]
     edges = ctx["edges"]
     get_pretty_label = ctx["get_pretty_label"]
 
-    res = {"EDT": {}, "SCAN_HOST": {}}
+    buckets: Dict[str, Dict[str, Any]] = defaultdict(dict)
+
+    def type_bucket_name(raw_type: str) -> str:
+        t = (raw_type or "").lower()
+        if t == "edt":
+            return "EDT"
+        if t in ("sh", "scanhost"):
+            return "SCAN_HOST"
+        return (raw_type or "MISC").upper()
 
     for oid, at in objects_by_id.items():
-        t = (at.get("type") or "").lower()
-        if t not in ("edt", "sh", "scanhost"):
-            continue
+        t = at.get("type") or ""
+        name = get_pretty_label(oid) or at.get("label") or oid
 
-        # 名称
-        if t == "edt":
-            name = (at.get("label") or "EDT").lower()   # 保持你原来的 EDT 小写
-            bucket = res["EDT"]
-        else:
-            name = get_pretty_label(oid) or at.get("label") or "ScanHost"
-            bucket = res["SCAN_HOST"]
-
-        # 1) 收集本对象内的面板
+        # 收集面板
         panels, id2title = _collect_panels(children_by_parent, oid)
+        if not panels:
+            continue  # 没有 k=v 的面板就不算“有内容”
 
-        # 2) 基于箭头的通用层级化（支持多级）
+        # 箭头驱动的多级嵌套 + ChainGroup 后处理
         nested = _build_hierarchy_by_edges(panels, id2title, edges)
-
-        # 3) 可选的标题后处理：只按模式改名/拆分（不对其它标题做任何特判）
         nested = _postprocess_titles_chain_groups(nested)
 
-        bucket[name] = nested
+        buckets[type_bucket_name(t)][name] = nested
 
-    return res
+    return buckets
 
-
-# -----------------------------
+# --------------------------------------------------------------------------------------
 # SSN stream datapath
-# -----------------------------
+# --------------------------------------------------------------------------------------
+def parse_datapath1(ctx, *, cfg: Dict[str, Any] = None) -> Dict[str, Any]:
+    """
+    支持点：
+      1) 主路径：从每个 ssn_bus_data_in 找到最近的 ssn_bus_data_out
+      2) sMux：两路（secondary、master）分别“线性就近回溯”；合并时按 secondary→master 的“两两交错（pairwise interleave）”
+      3) 嵌套：为当前 sMux 向上查找最近父级 sMux，按 smux_lvl2 逐层包裹（外层在外、内层在内）
+      4) 防重/防环/屏障：不重复包自己，也不会把已走过的主路径节点/下游节点吸进来
+    """
+    import re
+    from collections import defaultdict, deque
+    from typing import Optional, Tuple, List, Dict, Any, Set
 
-def parse_datapath(ctx) -> Dict[str, Any]:
+    # ---------- 配置 ----------
+    cfg = cfg or {}
+    DEBUG = bool(cfg.get("debug", True))
+    MAX_BACK = int(cfg.get("loop_max_back_hops", 32))
+
+    LOOP_TYPES = set(
+        cfg.get("loop_types", ["core", "sub_core", "pp", "ext_core"]))
+    LOOP_STOPS = set(cfg.get("loop_stop_types", [
+        "smux", "rppl", "ssn_bus_data_in", "op", "sh", "scanhost", "ssn_bus_data_out"
+    ]))
+    STOP_NEST_TYPES = set(
+        cfg.get("stop_nest_types", ["sh", "scanhost", "op", "ssn_bus_data_out"]))
+    SIBLING_SMUX = bool(
+        cfg.get("sibling_smux_when_cascaded", False))  # False=默认嵌套
+
+    # ---------- 取上下文工具 ----------
     objects_by_id = ctx["objects_by_id"]
-    neigh = ctx["neigh"]
+    edges = ctx["edges"]
     get_type = ctx["get_type"]
     get_label = ctx["get_label"]
     get_pretty_label = ctx["get_pretty_label"]
     get_node_attr = ctx["get_node_attr"]
-    edges = ctx["edges"]
 
-    # Helper: width from label like NAME[31:0]
-    def bus_width_from_label(lbl: str) -> Optional[int]:
-        m = re.search(r"\[(\d+)\s*:\s*(\d+)\]", lbl)
+    # ---------- 邻接 ----------
+    out_next: Dict[str, List[str]] = defaultdict(list)
+    in_prev: Dict[str, List[Tuple[str, str]]] = defaultdict(
+        list)  # target -> [(source, edge_label)]
+    for e in edges:
+        s, t = e.get("source"), e.get("target")
+        if s and t:
+            out_next[s].append(t)
+            in_prev[t].append((s, (e.get("label") or "").strip()))
+
+    # ---------- 调试 ----------
+    def ntype(nid: str) -> str:
+        return (get_type(nid) or "").lower() or "node"
+
+    def nname(nid: str) -> str:
+        return get_pretty_label(nid) or get_label(nid) or nid
+
+    def dprint(*args, **kwargs):
+        if DEBUG:
+            print("[DP]", *args, **kwargs)
+
+    # ---------- 主路径：从 IN 到 OUT（不强排） ----------
+    def ordered_successors(nid: str) -> List[str]:
+        return list(out_next.get(nid, []))
+
+    # ---------- sMux 入端（secondary 优先） ----------
+    def smux_inputs(smux_id: str) -> List[str]:
+        secondary, master, others = [], [], []
+        if DEBUG:
+            dprint(
+                f"  smux_inputs({smux_id} [{nname(smux_id)}]) in_prev edges:")
+            for s, lbl in in_prev.get(smux_id, []):
+                dprint(f"    {s} [{ntype(s)} {nname(s)}] --{lbl}--> {smux_id}")
+        for s, lbl in in_prev.get(smux_id, []):
+            ll = (lbl or "").lower()
+            if "secondary_bus_data_in" in ll:
+                secondary.append(s)
+            elif "master_bus_data_in" in ll:
+                master.append(s)
+            else:
+                others.append(s)
+        starts = []
+        if secondary:
+            starts.append(secondary[0])
+        elif others:
+            starts.append(others[0])
+        if master:
+            starts.append(master[0])
+        elif len(others) > (1 if secondary else 0):
+            idx = 1 if secondary else 0
+            starts.append(others[idx])
+        # 去重
+        uniq, seen = [], set()
+        for x in starts:
+            if x and x not in seen:
+                uniq.append(x)
+                seen.add(x)
+        if DEBUG:
+            dprint(
+                f"    -> chosen starts (max 2): {[nname(x) for x in uniq[:2]]}")
+        return uniq[:2]
+
+    # ---------- 线性回溯（保持自然顺序，遇分叉就停） ----------
+    def follow_upstream_line(start_id: str, barrier: set) -> List[str]:
+        out: List[str] = []
+        cur, steps = start_id, 0
+        seen_local = set()
+        while cur and cur not in barrier and steps < MAX_BACK:
+            t = ntype(cur)
+            if t in LOOP_STOPS:
+                dprint(
+                    f"    stop follow at {cur} [{t} {nname(cur)}] (LOOP_STOP)")
+                break
+            if cur in seen_local:
+                dprint(f"    stop follow at {cur} (local cycle)")
+                break
+            out.append(cur)
+            seen_local.add(cur)
+            steps += 1
+            preds = [p for (p, _) in in_prev.get(cur, []) if p not in barrier]
+            if not preds:
+                break
+            if len(preds) > 1:
+                dprint(
+                    f"    multiple predecessors for {cur} -> {[nname(p) for p in preds]}, stop here")
+                break
+            cur = preds[0]
+        return out  # 近->远
+
+    # ---------- 两路“成对交错” ----------
+    def interleave_in_pairs(sec_seq: List[str], mst_seq: List[str]) -> List[str]:
+        out, i, j = [], 0, 0
+        while i < len(sec_seq) or j < len(mst_seq):
+            if i < len(sec_seq):
+                out.append(sec_seq[i])
+                i += 1
+            if i < len(sec_seq):
+                out.append(sec_seq[i])
+                i += 1
+            if j < len(mst_seq):
+                out.append(mst_seq[j])
+                j += 1
+            if j < len(mst_seq):
+                out.append(mst_seq[j])
+                j += 1
+        return out
+
+    # ---------- 找“最近上游 sMux”（避开自己与屏障） ----------
+    def is_smux(nid: str) -> bool: return ntype(nid) == "smux"
+
+    def find_nearest_upstream_smux(start_ids: List[str], barrier: set, avoid_smux: Set[str], max_back: int = 16) -> Optional[str]:
+        dq, seen = deque(), set(barrier)
+        for s in start_ids:
+            if s not in seen:
+                dq.append((s, 0))
+                seen.add(s)
+        while dq:
+            nid, d = dq.popleft()
+            if d > max_back:
+                continue
+            if is_smux(nid):
+                if nid in avoid_smux:  # 避免自包、重复包
+                    continue
+                return nid
+            t = ntype(nid)
+            if t in LOOP_TYPES:
+                for p, _ in in_prev.get(nid, []):
+                    if p not in seen:
+                        seen.add(p)
+                        dq.append((p, d + 1))
+        return None
+
+    # ---------- 只构建“单个 sMux”的内部块（不含父/子） ----------
+    def build_single_smux_block(smux_id: str, barrier: set) -> Dict[str, Any]:
+        blk: Dict[str, Any] = {"name": nname(smux_id)}
+        starts = smux_inputs(smux_id)
+        # 两路线性回溯
+        sec_seq = follow_upstream_line(starts[0], barrier | {smux_id}) if len(
+            starts) >= 1 and starts[0] else []
+        mst_seq = follow_upstream_line(starts[1], barrier | {smux_id}) if len(
+            starts) >= 2 and starts[1] else []
+        dprint(f"    seq.secondary (near->far): {[nname(x) for x in sec_seq]}")
+        dprint(f"    seq.master    (near->far): {[nname(x) for x in mst_seq]}")
+        merged = interleave_in_pairs(sec_seq, mst_seq)
+        dprint(f"    merged pairwise: {[nname(x) for x in merged]}")
+        inner_lvl = 1
+        for uid in merged:
+            blk[f"{ntype(uid)}_lvl{inner_lvl}"] = nname(uid)
+            inner_lvl += 1
+        return blk
+
+    # ---------- 在主路径上继续向前找“下一个 sMux”（可选：同级或子级） ----------
+    def next_smux_index(path: List[str], start_idx: int) -> Optional[int]:
+        j = start_idx + 1
+        dprint(
+            f"  scan next sMux from path[{start_idx+1}..{len(path)-2}] (stop on {STOP_NEST_TYPES})")
+        while j < len(path) - 1:
+            tj = ntype(path[j])
+            if tj in STOP_NEST_TYPES:
+                dprint(
+                    f"    stop_nest at path[{j}] = {path[j]} [{tj} {nname(path[j])}]")
+                return None
+            if tj == "smux":
+                dprint(
+                    f"    found next sMux at path[{j}] = {path[j]} [{nname(path[j])}]")
+                return j
+            j += 1
+        dprint("    no further sMux found before tail")
+        return None
+
+    # ---------- 构造“当前 sMux + 子 + 父链”的嵌套块 ----------
+    def parent_smux_chain(smux_id: str, barrier: set) -> List[str]:
+        chain, seen = [], {smux_id}
+        cur = smux_id
+        while True:
+            starts = smux_inputs(cur)
+            parent = find_nearest_upstream_smux(
+                starts, barrier | seen, avoid_smux=seen)
+            if parent and parent not in seen:
+                chain.append(parent)
+                seen.add(parent)
+                cur = parent
+            else:
+                break
+        chain = [p for p in chain if p != smux_id]
+        chain.reverse()  # 最外层在前
+        if chain:
+            dprint(
+                f"  parents for smux {smux_id} [{nname(smux_id)}]: {[nname(x) for x in chain]}")
+        return chain
+
+    def build_smux_chain(path: List[str], i: int, barrier: set) -> Tuple[Dict[str, Any], int]:
+        cur_smux = path[i]
+        dprint(
+            f"build_smux_chain: i={i}, smux={cur_smux} [{nname(cur_smux)}], barrier size={len(barrier)}")
+        # (1) 当前 sMux 自身
+        cur_block = build_single_smux_block(cur_smux, barrier)
+
+        # (2) 子 sMux（沿主路径向前），默认做“嵌套子级”；若 SIBLING_SMUX=True 则同级
+        j = next_smux_index(path, i)
+        if j is not None and not SIBLING_SMUX:
+            between = set(path[i+1:j+1])  # 防把中间主路径节点吸回上游
+            child_block, j2 = build_smux_chain(path, j, barrier | between)
+            # 只占一个键 smux_lvl2
+            cur_block["smux_lvl2"] = child_block
+            j = j2
+        else:
+            j = i
+
+        # (3) 父链（向上游回溯），逐层把父 sMux 包在外面
+        parents = parent_smux_chain(cur_smux, barrier)
+        wrapped = cur_block
+        for p in reversed(parents):  # 先包最近的
+            if nname(p) == wrapped.get("name"):
+                continue
+            p_block = build_single_smux_block(p, barrier | {cur_smux})
+            p_block["smux_lvl2"] = wrapped
+            wrapped = p_block
+
+        return wrapped, j
+
+    # ---------- 主流程 ----------
+    entries = [oid for oid, at in objects_by_id.items() if ntype(oid)
+               == "ssn_bus_data_in"]
+    dprint(
+        f"FOUND {len(entries)} ssn_bus_data_in entries: {[nname(x) for x in entries]}")
+    datapaths: Dict[str, Any] = {}
+    dp_idx = 0
+
+    for ei, bus_in_id in enumerate(entries):
+        dprint("=" * 70)
+        dprint(f"[ENTRY {ei}] start from {bus_in_id} [{nname(bus_in_id)}]")
+
+        # BFS 到最近的 ssn_bus_data_out
+        seen, prev, q = {bus_in_id}, {}, deque([bus_in_id])
+        out_id: Optional[str] = None
+        while q:
+            u = q.popleft()
+            if ntype(u) == "ssn_bus_data_out":
+                out_id = u
+                dprint(f"  reached OUT at {u} [{nname(u)}]")
+                break
+            for v in ordered_successors(u):
+                if v not in seen:
+                    seen.add(v)
+                    prev[v] = u
+                    q.append(v)
+                    dprint(
+                        f"    enqueue {v} [{ntype(v)} {nname(v)}], prev[{v}]={u}")
+        if not out_id:
+            dprint("  !!! no ssn_bus_data_out reachable, skip this entry")
+            continue
+
+        # 回溯主路径
+        path, cur = [], out_id
+        while True:
+            path.append(cur)
+            if cur == bus_in_id:
+                break
+            cur = prev[cur]
+        path.reverse()
+        dprint("MAIN PATH:",
+               " -> ".join(f"[{ntype(n)} {nname(n)}]" for n in path))
+
+        # 连接信息
+        bin_lbl, bout_lbl = nname(bus_in_id), nname(out_id)
+        m = re.search(r"\[(\d+)\s*:\s*(\d+)\]", bin_lbl or "")
+        width = (abs(int(m.group(1)) - int(m.group(2))) + 1) if m else 0
+        clk = get_node_attr(out_id).get("clock", "")
+
+        # 构建 order
+        order: Dict[str, Any] = {}
+        lvl, barrier_seen = 0, {bus_in_id}
+        i = 1
+        while i < len(path) - 1:
+            nid, t = path[i], ntype(path[i])
+            dprint(
+                f"ORDER STEP: path[{i}] = {nid} [{t} {nname(nid)}], lvl={lvl}")
+            if t == "smux":
+                block, j = build_smux_chain(path, i, barrier_seen.copy())
+                order[f"sMux_lvl{lvl}"] = block
+                dprint(f"  write order key sMux_lvl{lvl}, jump i {i} -> {j+1}")
+                lvl += 1
+                i = j + 1
+                barrier_seen.update(path[1:i])
+                continue
+            order[f"{t}_lvl{lvl}"] = nname(nid)
+            dprint(f"  write order key {t}_lvl{lvl} = {nname(nid)}")
+            lvl += 1
+            barrier_seen.add(nid)
+            i += 1
+
+        datapaths[f"DATAPATH_{dp_idx}"] = {
+            "output_bus_width": width,
+            "connections": {
+                "bus_clock_in":  clk,
+                "bus_data_in":   bin_lbl,
+                "bus_data_out":  bout_lbl,
+            },
+            "order": order,
+        }
+        dprint(f"[ENTRY {ei}] DONE -> DATAPATH_{dp_idx}")
+        dp_idx += 1
+
+    return datapaths
+
+
+def parse_datapath(ctx, *, cfg: Dict[str, Any] = None) -> Dict[str, Any]:
+    cfg = cfg or {}
+    DEBUG: bool = bool(cfg.get("debug", True))
+    MAX_BACK: int = int(cfg.get("loop_max_back_hops", 64))
+
+    BRANCH_TYPES: Set[str] = set(cfg.get("branch_types", [
+        "pp", "core", "sub_core", "ext_core", "fifo", "bfd", "bfm", "smux"
+    ]))
+    BRANCH_STOPS: Set[str] = set(cfg.get("branch_stop_types", [
+        "op", "sh", "scanhost", "rppl", "ssn_bus_data_in", "ssn_bus_data_out"
+    ]))
+    STOP_NEST_TYPES: Set[str] = set(cfg.get("stop_nest_types", [
+        "op", "sh", "scanhost", "ssn_bus_data_out"
+    ]))
+
+    objects_by_id: Dict[str, Dict[str, Any]] = ctx["objects_by_id"]
+    edges: List[Dict[str, Any]] = ctx["edges"]
+    get_type = ctx["get_type"]
+    get_label = ctx["get_label"]
+    get_pretty_label = ctx["get_pretty_label"]
+    get_node_attr = ctx["get_node_attr"]
+
+    def dprint(*a, **k):
+        if DEBUG:
+            print("[DP]", *a, file=sys.stderr, **k)
+
+    def ntype(nid: str) -> str:
+        return (get_type(nid) or "").lower() or "node"
+
+    def nname(nid: str) -> str:
+        return get_pretty_label(nid) or get_label(nid) or nid
+
+    def pref(t: str) -> str:
+        t = (t or "").lower()
+        return {
+            "scanhost": "sh", "sh": "sh",
+            "op": "op",
+            "rppl": "rppl",
+            "smux": "sMux",
+            "pp": "pp",
+            "core": "core",
+            "sub_core": "sub_core",
+            "ext_core": "ext_core",
+            "fifo": "fifo",
+            "bfd": "bfd",
+            "bfm": "bfm",
+        }.get(t, t or "node")
+
+    def width_from(lbl: str) -> Optional[int]:
+        m = re.search(r"\[(\d+)\s*:\s*(\d+)\]", lbl or "")
         if not m:
             return None
         msb, lsb = int(m.group(1)), int(m.group(2))
         return abs(msb - lsb) + 1
 
-    # find an edge label touching a node that matches token (e.g., secondary_bus_data_in)
-    def edge_label_touching(node_id: str, token: str) -> Optional[str]:
-        token_l = token.lower()
-        for e in edges:
-            if e.get("source") == node_id or e.get("target") == node_id:
-                lbl = (e.get("label") or "").strip()
-                if lbl and token_l in lbl.lower():
-                    return lbl
-        return None
+    def is_smux(nid: str) -> bool:
+        return ntype(nid) == "smux"
 
-    datapaths: List[Dict[str, Any]] = []
+    # 邻接
+    out_next: Dict[str, List[str]] = defaultdict(list)
+    in_prev: Dict[str, List[Tuple[str, str]]] = defaultdict(list)
+    for e in edges:
+        s, t = e.get("source"), e.get("target")
+        if s and t:
+            out_next[s].append(t)
+            in_prev[t].append((s, (e.get("label") or "").strip()))
 
-    # index nodes by type
-    by_type: Dict[str, List[str]] = defaultdict(list)
-    for oid, at in objects_by_id.items():
-        t = (at.get("type") or "").lower()
-        if t:
-            by_type[t].append(oid)
+    # 反向遍历（OUT -> 上游）
+    def ordered_predecessors(nid: str) -> List[str]:
+        return [s for (s, _) in in_prev.get(nid, [])]
 
-    for bus_in_id in by_type.get("ssn_bus_data_in", []):
-        # rppl neighbor (must exist)
-        rppl_id = None
-        for nb in neigh.get(bus_in_id, []):
-            if get_type(nb).lower() == "rppl":
-                rppl_id = nb
+    # sMux 入端（master 优先，再 secondary；不足用 others 兜底）
+    def smux_inputs_master_first(smux_id: str) -> List[str]:
+        master, secondary, others = [], [], []
+        for s, lbl in in_prev.get(smux_id, []):
+            ll = (lbl or "").lower()
+            if "master_bus_data_in" in ll:
+                master.append(s)
+            elif "secondary_bus_data_in" in ll:
+                secondary.append(s)
+            else:
+                others.append(s)
+
+        starts: List[str] = []
+        starts.append(master[0] if master else (others[0] if others else None))
+        if secondary:
+            starts.append(secondary[0])
+        elif len(others) > 1:
+            starts.append(others[1])
+
+        seen, uniq = set(), []
+        for x in starts:
+            if x and x not in seen:
+                uniq.append(x)
+                seen.add(x)
+        return uniq[:2]
+
+    def choose_pred(preds: List[str]) -> Optional[str]:
+        if not preds:
+            return None
+        if len(preds) == 1:
+            return preds[0]
+        prio = {"smux": 0, "pp": 1, "ext_core": 2, "core": 3, "sub_core": 4}
+        return sorted(preds, key=lambda p: prio.get(ntype(p), 9))[0]
+
+    # 直线上游（近->远），用于 LCA
+    def collect_up_line_nodes(start_id: str, barrier: set) -> List[str]:
+        seq: List[str] = []
+        cur, steps, seen_local = start_id, 0, set()
+        while cur and cur not in barrier and steps < MAX_BACK:
+            if ntype(cur) in BRANCH_STOPS or cur in seen_local:
                 break
-        if not rppl_id:
-            continue
+            seq.append(cur)
+            seen_local.add(cur)
+            steps += 1
+            preds = [p for (p, _) in in_prev.get(cur, []) if p not in barrier]
+            if not preds:
+                break
+            cur = choose_pred(preds)
+        return seq
 
-        # try to find sMux then ScanHost; if no sMux, try rppl -> ScanHost directly
-        sMux_id = None
-        sh_id = None
-        for nb in neigh.get(rppl_id, []):
-            tp = get_type(nb).lower()
-            if tp == "smux":
-                sMux_id = nb
-            if tp in ("sh", "scanhost"):
-                sh_id = nb
-        if not sh_id and sMux_id:
-            for nb in neigh.get(sMux_id, []):
-                if get_type(nb).lower() in ("sh", "scanhost"):
-                    sh_id = nb
+    # 分支线性回溯（支持分支内嵌套 sMux；到 extra_stop/LCA 即止）
+    # 返回 (items, consumed_nodes)
+    # items: [("node", node_id) | ("smux", smux_block)] 近->远
+    # consumed_nodes: 仅包含“node”的集合（被 sMux 吃掉、需要在主路径上跳过）
+    def walk_branch_with_nested_smux(start_id: str, barrier: set, extra_stop: Set[str]):
+        res: List[Tuple[str, Any]] = []
+        consumed: Set[str] = set()
+        cur, steps, local_seen = start_id, 0, set()
+        while cur and cur not in barrier and steps < MAX_BACK:
+            if cur in extra_stop:
+                break
+            t = ntype(cur)
+            if t in BRANCH_STOPS or cur in local_seen:
+                break
+            if is_smux(cur):
+                nested_block, _, nested_consumed = build_smux_block_recursive(
+                    cur, barrier | local_seen | {cur})
+                res.append(("smux", nested_block))
+                # 嵌套 smux 里面吃掉的节点，也计入（以便后面统一跳过）
+                consumed |= set(nested_consumed)
+                break
+            else:
+                res.append(("node", cur))
+                consumed.add(cur)
+            local_seen.add(cur)
+            steps += 1
+            preds = [p for (p, _) in in_prev.get(cur, []) if p not in barrier]
+            if not preds:
+                break
+            cur = choose_pred(preds)
+        return res, consumed
+
+    # === sMux 块（分 secondary/master，两路各自编号；返回 consumed_on_main 供主循环跳过）===
+    def build_smux_block_recursive(smux_id: str, barrier: set) -> Tuple[Dict[str, Any], Set[str], Set[str]]:
+        blk: Dict[str, Any] = {"name": nname(smux_id)}
+        starts = smux_inputs_master_first(smux_id)
+
+        # LCA：若两路都能上探到同一节点（可能是普通节点或 sMux），以此为止
+        lca: Optional[str] = None
+        avoid_children: Set[str] = set()  # 若 LCA 是 sMux，就避免把它当作“紧邻子 sMux”嵌套
+        if len(starts) == 2 and starts[0] and starts[1]:
+            master_chain = collect_up_line_nodes(
+                starts[0], barrier | {smux_id})
+            master_set = set(master_chain)
+            sec_cur, steps = starts[1], 0
+            while sec_cur and sec_cur not in (barrier | {smux_id}) and steps < MAX_BACK:
+                if sec_cur in master_set:
+                    lca = sec_cur
                     break
-        if not sh_id:
-            # unable to build datapath
-            continue
+                if ntype(sec_cur) in BRANCH_STOPS:
+                    break
+                preds = [p for (p, _) in in_prev.get(
+                    sec_cur, []) if p not in barrier]
+                if not preds:
+                    break
+                sec_cur = choose_pred(preds)
+                steps += 1
+        if lca and is_smux(lca):
+            avoid_children.add(lca)
 
-        # OutputPipeline neighbor from ScanHost
-        op_id = None
-        for nb in neigh.get(sh_id, []):
-            if get_type(nb).lower() == "op":
-                op_id = nb
-                break
-        if not op_id:
-            continue
+        # 两个子字典，各自从 lvl1 编号
+        sec_dict: Dict[str, Any] = {}
+        mst_dict: Dict[str, Any] = {}
+        sec_lvl = 1
+        mst_lvl = 1
+        consumed_on_main: Set[str] = set()
 
-        # output bus neighbor from op
-        bus_out_id = None
-        for nb in neigh.get(op_id, []):
-            if get_type(nb).lower() == "ssn_bus_data_out":
-                bus_out_id = nb
-                break
-        if not bus_out_id:
-            continue
+        # master 分支
+        if len(starts) >= 1 and starts[0]:
+            stop_set = {lca} if lca else set()
+            items, consumed = walk_branch_with_nested_smux(
+                starts[0], barrier | {smux_id}, stop_set)
+            consumed_on_main |= consumed
+            for kind, payload in items:
+                if kind == "node":
+                    uid = payload
+                    mst_dict[f"{pref(ntype(uid))}_lvl{mst_lvl}"] = nname(uid)
+                    mst_lvl += 1
+                else:
+                    mst_dict[f"smux_lvl{mst_lvl}"] = payload
+                    mst_lvl += 1
 
-        # connections and width
-        bus_in_lbl = get_pretty_label(bus_in_id) or get_label(bus_in_id)
-        bus_out_lbl = get_pretty_label(bus_out_id) or get_label(bus_out_id)
-        width = bus_width_from_label(bus_in_lbl) or 0
-        bus_out_clock = get_node_attr(bus_out_id).get("clock", "")
+        # secondary 分支
+        if len(starts) >= 2 and starts[1]:
+            stop_set = {lca} if lca else set()
+            items, consumed = walk_branch_with_nested_smux(
+                starts[1], barrier | {smux_id}, stop_set)
+            consumed_on_main |= consumed
+            for kind, payload in items:
+                if kind == "node":
+                    uid = payload
+                    sec_dict[f"{pref(ntype(uid))}_lvl{sec_lvl}"] = nname(uid)
+                    sec_lvl += 1
+                else:
+                    sec_dict[f"smux_lvl{sec_lvl}"] = payload
+                    sec_lvl += 1
 
-        # Build sMux sub-sequence only if sMux exists
-        smux_block: Dict[str, str] = {}
-        if sMux_id:
-            # capture secondary_bus_data_in edge label if present
-            # sec_lbl = edge_label_touching(sMux_id, "secondary_bus_data_in")
-            # if sec_lbl:
-            #     smux_block["secondary_bus_data_in"] = sec_lbl
+        if sec_dict:
+            blk["secondary"] = sec_dict
+        if mst_dict:
+            blk["master"] = mst_dict
+        return blk, avoid_children, consumed_on_main
 
-            # collect cores/pp around sMux & rppl (BFS limited depth)
-            def collect_core_pp(start_ids: List[str]) -> List[str]:
-                seen = set()
-                out = []
-                dq = deque([(sid, 0) for sid in start_ids])
-                while dq:
-                    nid, d = dq.popleft()
-                    if nid in seen:
-                        continue
-                    seen.add(nid)
-                    if d > 4:
-                        continue
-                    for nb in neigh.get(nid, []):
-                        if nb in seen:
-                            continue
-                        t = get_type(nb).lower()
-                        if t in ("core", "pp"):
-                            out.append(nb)
-                        dq.append((nb, d + 1))
-                # unique keeping order
-                uniq = []
-                seen2 = set()
-                for n in out:
-                    if n not in seen2:
-                        uniq.append(n)
-                        seen2.add(n)
-                return uniq
-
-            core_pp_nodes = collect_core_pp([sMux_id, rppl_id])
-
-            # interpret labels -> (kind, index, direction)
-            cores: Dict[int, str] = {}
-            pp_to: Dict[int, str] = {}
-            pp_from: Dict[int, str] = {}
-            for nid in core_pp_nodes:
-                lbl = get_pretty_label(nid)
-                t = get_type(nid).lower()
-                if t == "core":
-                    m = re.search(r"core\s*(\d+)", lbl, flags=re.I)
-                    if m:
-                        cores[int(m.group(1))] = lbl
-                elif t == "pp":
-                    m = re.search(r"to_core\s*(\d+)", lbl, flags=re.I)
-                    if m:
-                        pp_to[int(m.group(1))] = lbl
-                        continue
-                    m = re.search(r"from_core\s*(\d+)", lbl, flags=re.I)
-                    if m:
-                        pp_from[int(m.group(1))] = lbl
-                        continue
-
-            lvl = 1
-            for idx in sorted(set(list(cores.keys()) + list(pp_to.keys()) + list(pp_from.keys()))):
-                # place from->core->to for each index where present
-                if idx in pp_from:
-                    smux_block[f"pp_lvl{lvl}"] = pp_from[idx]
-                    lvl += 1
-                if idx in cores:
-                    smux_block[f"core_lvl{lvl}"] = cores[idx]
-                    lvl += 1
-                if idx in pp_to:
-                    smux_block[f"pp_lvl{lvl}"] = pp_to[idx]
-                    lvl += 1
-
-        # Build order with dynamic levels (rppl level depends on presence of sMux)
-        order: Dict[str, Any] = {
-            "op_lvl0": get_pretty_label(op_id),
-            "sh_lvl1": get_pretty_label(sh_id),
-        }
-        if sMux_id and smux_block:
-            order["sMux_lvl2"] = smux_block
-            order["rppl_lvl3"] = get_pretty_label(rppl_id)
+    # 紧邻才嵌套子 sMux；返回 (block, j, consumed_on_main)
+    def build_smux_chain_on_main(path: List[str], i: int, barrier: set) -> Tuple[Dict[str, Any], int, Set[str]]:
+        cur_smux = path[i]
+        cur_block, avoid_children, consumed = build_smux_block_recursive(
+            cur_smux, barrier)
+        j = i + 1
+        if j < len(path) - 1 and ntype(path[j]) == "smux" and path[j] not in avoid_children:
+            child_block, j2, child_consumed = build_smux_chain_on_main(
+                path, j, barrier | set(path[i+1:j+1]))
+            cur_block["smux_lvl2"] = child_block
+            consumed |= child_consumed
+            j = j2
         else:
-            order["rppl_lvl2"] = get_pretty_label(rppl_id)
+            j = i
+        return cur_block, j, consumed
 
-        datapaths.append({
+    # 主流程：按 OUT→…→IN 的顺序输出
+    entries = [oid for oid, at in objects_by_id.items() if ntype(oid)
+               == "ssn_bus_data_out"]
+    dprint(
+        f"FOUND {len(entries)} ssn_bus_data_out entries: {[nname(x) for x in entries]}")
+    datapaths: Dict[str, Any] = {}
+    dp_idx = 0
+
+    for ei, bus_out_id in enumerate(entries):
+        dprint("=" * 70)
+        dprint(f"[ENTRY {ei}] start from OUT {nname(bus_out_id)}")
+
+        seen = {bus_out_id}
+        prev: Dict[str, str] = {}
+        q = deque([bus_out_id])
+        in_id: Optional[str] = None
+
+        while q:
+            u = q.popleft()
+            if ntype(u) == "ssn_bus_data_in":
+                in_id = u
+                break
+            for p in ordered_predecessors(u):
+                if p not in seen:
+                    seen.add(p)
+                    prev[p] = u
+                    q.append(p)
+        if not in_id:
+            continue
+
+        # OUT->…->IN 主路径
+        path_in_to_out: List[str] = []
+        cur = in_id
+        while True:
+            path_in_to_out.append(cur)
+            if cur == bus_out_id:
+                break
+            cur = prev[cur]
+        path: List[str] = list(reversed(path_in_to_out))
+
+        bin_lbl = nname(in_id)
+        bout_lbl = nname(bus_out_id)
+        width = width_from(bin_lbl) or 0
+        clk = get_node_attr(bus_out_id).get("clock", "")
+
+        order: Dict[str, Any] = {}
+        lvl = 0
+        barrier_seen = {bus_out_id}
+        i = 1
+        # 记录已被 sMux 消耗的主路径节点，供跳过
+        consumed_on_main_all: Set[str] = set()
+
+        while i < len(path) - 1:
+            nid = path[i]
+            t = ntype(nid)
+
+            # 若该节点被上一个 sMux 吃掉，直接跳过
+            if nid in consumed_on_main_all:
+                i += 1
+                continue
+
+            if t == "smux":
+                block, j, consumed = build_smux_chain_on_main(
+                    path, i, barrier_seen.copy())
+                order[f"sMux_lvl{lvl}"] = block
+                lvl += 1
+
+                # === 关键：把 sMux 吃掉的主路径节点加入跳过集 ===
+                consumed_on_main_all |= consumed
+                barrier_seen.update(consumed)
+                # 前进到下一个未被吃掉的主路径节点
+                i = i + 1
+                while i < len(path) - 1 and path[i] in consumed_on_main_all:
+                    i += 1
+                barrier_seen.update(path[:i])
+                continue
+
+            key = f"{pref(t)}_lvl{lvl}"
+            order[key] = nname(nid)
+            lvl += 1
+            barrier_seen.add(nid)
+            i += 1
+
+        datapaths[f"DATAPATH_{dp_idx}"] = {
             "output_bus_width": width,
             "connections": {
-                "bus_clock_in": bus_out_clock,
-                "bus_data_in": bus_in_lbl,
-                "bus_data_out": bus_out_lbl,
+                "bus_clock_in":  clk,
+                "bus_data_in":   bin_lbl,
+                "bus_data_out":  bout_lbl,
             },
             "order": order,
-        })
+        }
+        dp_idx += 1
 
-    out_dp: Dict[str, Any] = {}
-    for i, d in enumerate(datapaths):
-        out_dp[f"DATAPATH_{i}"] = d
-    return out_dp
+    return datapaths
 
-
-# -----------------------------
+# --------------------------------------------------------------------------------------
 # YAML printer
-# -----------------------------
-
+# --------------------------------------------------------------------------------------
 def to_yaml(data: Dict) -> str:
     def emit(obj, indent=0) -> List[str]:
         sp = " " * indent
@@ -900,11 +1372,9 @@ def to_yaml(data: Dict) -> str:
         return lines
     return "\n".join(emit(data)) + "\n"
 
-
-# -----------------------------
+# --------------------------------------------------------------------------------------
 # Main entry
-# -----------------------------
-
+# --------------------------------------------------------------------------------------
 def parse_drawio(xml_path: str) -> Dict[str, Any]:
     ctx = parse_graph(xml_path)
 
@@ -922,17 +1392,13 @@ def parse_drawio(xml_path: str) -> Dict[str, Any]:
     # SSN stream
     ssn_stream: Dict[str, Any] = {}
 
-    dp = parse_datapath(ctx)
+    dp = parse_datapath(ctx, cfg={"debug": True, "sibling_smux_when_cascaded": True})
     if dp:
         ssn_stream["DATAPATH"] = dp
 
-    instr = parse_edt_and_scanhost(ctx)
-    if instr.get("EDT") or instr.get("SCAN_HOST"):
-        ssn_stream["INSTRUMENTS"] = {}
-        if instr.get("EDT"):
-            ssn_stream["INSTRUMENTS"]["EDT"] = instr["EDT"]
-        if instr.get("SCAN_HOST"):
-            ssn_stream["INSTRUMENTS"]["SCAN_HOST"] = instr["SCAN_HOST"]
+    instruments = parse_instruments(ctx)
+    if instruments:
+        ssn_stream["INSTRUMENTS"] = instruments
 
     if ssn_stream:
         out["ssn_stream"] = ssn_stream
