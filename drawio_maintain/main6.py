@@ -1008,31 +1008,23 @@ def parse_datapath1(ctx, *, cfg: Dict[str, Any] = None) -> Dict[str, Any]:
 
 
 def parse_datapath(ctx, *, cfg: Dict[str, Any] = None) -> Dict[str, Any]:
-    """
-    规则：
-      • 从每个 SSN_BUS_DATA_OUT 出发反向到最近的 SSN_BUS_DATA_IN；
-      • 最终 order 严格按 OUT→…→IN；
-      • 主路径遇到 sMux：在块内先 master、后 secondary 回溯；分支中遇到 sMux 递归缩进；
-      • 若 master 与 secondary 在同一上游节点汇合（LCA），该节点属于主干，不进入 sMux；
-        两条分支在到达 LCA 前的那段才进入 sMux；
-      • 主路径上只有“相邻”的 sMux 才嵌套；一旦二者之间有主干模块，则不嵌套。
-    """
-    # ---------- 配置 ----------
     cfg = cfg or {}
     DEBUG: bool = bool(cfg.get("debug", True))
     MAX_BACK: int = int(cfg.get("loop_max_back_hops", 64))
 
+    # 哪些类型可能出现在分支里
     BRANCH_TYPES: Set[str] = set(cfg.get("branch_types", [
-        "pp", "core", "sub_core", "ext_core", "fifo", "bfd", "bfm"
+        "pp", "core", "sub_core", "ext_core", "fifo", "bfd", "bfm", "smux"
     ]))
+    # 回溯分支时遇到这些就停（不计入 sMux 内）
     BRANCH_STOPS: Set[str] = set(cfg.get("branch_stop_types", [
         "op", "sh", "scanhost", "rppl", "ssn_bus_data_in", "ssn_bus_data_out"
     ]))
+    # 主路径上遇到这些类型就不再向下（外）做 sMux 套娃
     STOP_NEST_TYPES: Set[str] = set(cfg.get("stop_nest_types", [
         "op", "sh", "scanhost", "ssn_bus_data_out"
     ]))
 
-    # ---------- 便捷访问 ----------
     objects_by_id: Dict[str, Dict[str, Any]] = ctx["objects_by_id"]
     edges: List[Dict[str, Any]] = ctx["edges"]
     get_type = ctx["get_type"]
@@ -1076,9 +1068,11 @@ def parse_datapath(ctx, *, cfg: Dict[str, Any] = None) -> Dict[str, Any]:
     def is_smux(nid: str) -> bool:
         return ntype(nid) == "smux"
 
-    # ---------- 邻接 ----------
-    out_next: Dict[str, List[str]] = defaultdict(list)             # u -> [v ...]
-    in_prev: Dict[str, List[Tuple[str, str]]] = defaultdict(list)  # v -> [(u, edge_label), ...]
+    # 邻接
+    out_next: Dict[str, List[str]] = defaultdict(
+        list)             # u -> [v ...]
+    in_prev: Dict[str, List[Tuple[str, str]]] = defaultdict(
+        list)  # v -> [(u, edge_label), ...]
 
     for e in edges:
         s, t = e.get("source"), e.get("target")
@@ -1086,16 +1080,16 @@ def parse_datapath(ctx, *, cfg: Dict[str, Any] = None) -> Dict[str, Any]:
             out_next[s].append(t)
             in_prev[t].append((s, (e.get("label") or "").strip()))
 
-    # ---------- 反向 BFS：从 OUT 找最近 IN ----------
+    # 反向 BFS：从 OUT 找最近 IN
     def ordered_predecessors(nid: str) -> List[str]:
         return [s for (s, _) in in_prev.get(nid, [])]
 
-    # ---------- sMux 入端：先 master 后 secondary ----------
+    # sMux 入端：先 master 后 secondary
     def smux_inputs_master_first(smux_id: str) -> List[str]:
         master, secondary, others = [], [], []
-        dprint(f"  smux_inputs({smux_id} [{nname(smux_id)}]) in_prev edges:")
+        dprint(f"  smux_inputs({nname(smux_id)}) in_prev:")
         for s, lbl in in_prev.get(smux_id, []):
-            dprint(f"    {s} [{ntype(s)} {nname(s)}]  --{lbl}--> {smux_id}")
+            dprint(f"    {nname(s)} [{ntype(s)}] --{lbl}--> {nname(smux_id)}")
             ll = (lbl or "").lower()
             if "master_bus_data_in" in ll:
                 master.append(s)
@@ -1103,105 +1097,87 @@ def parse_datapath(ctx, *, cfg: Dict[str, Any] = None) -> Dict[str, Any]:
                 secondary.append(s)
             else:
                 others.append(s)
-
         starts: List[str] = []
         starts.append(master[0] if master else (others[0] if others else None))
         if secondary:
             starts.append(secondary[0])
         elif len(others) > 1:
             starts.append(others[1])
-
-        uniq, seen = [], set()
+        seen, uniq = set(), []
         for x in starts:
             if x and x not in seen:
                 uniq.append(x)
                 seen.add(x)
-        dprint(f"    -> chosen starts (max 2): {[nname(x) for x in uniq[:2]]}")
+        dprint(f"    -> chosen: {[nname(x) for x in uniq[:2]]}")
         return uniq[:2]
 
-    # ---------- 多前驱的择优 ----------
+    # 多前驱的择优（保持简单一致）
     def choose_pred(preds: List[str]) -> Optional[str]:
         if not preds:
             return None
         if len(preds) == 1:
             return preds[0]
         prio = {"smux": 0, "pp": 1, "ext_core": 2, "core": 3, "sub_core": 4}
-        preds_sorted = sorted(preds, key=lambda p: prio.get(ntype(p), 9))
-        dprint(f"    multiple predecessors -> choose {nname(preds_sorted[0])}")
-        return preds_sorted[0]
+        return sorted(preds, key=lambda p: prio.get(ntype(p), 9))[0]
 
-    # ---------- 仅为“找 LCA”而采集的直线上游（不做嵌套） ----------
+    # 收集直线上游（用于 LCA 计算），包含 sMux
     def collect_up_line_nodes(start_id: str, barrier: set) -> List[str]:
         seq: List[str] = []
         cur, steps, seen_local = start_id, 0, set()
         while cur and cur not in barrier and steps < MAX_BACK:
             if ntype(cur) in BRANCH_STOPS or cur in seen_local:
                 break
-            seq.append(cur)
+            seq.append(cur)  # 近→远
             seen_local.add(cur)
             steps += 1
             preds = [p for (p, _) in in_prev.get(cur, []) if p not in barrier]
             if not preds:
                 break
             cur = choose_pred(preds)
-            if not cur:
-                break
-        return seq  # 近→远
+        return seq
 
-    # ---------- 分支线性回溯（支持：遇到 smux 递归；遇到 extra_stop/LCA 停） ----------
+    # 分支线性回溯（支持分支内 sMux 嵌套；遇到 extra_stop/LCA 停）
     def walk_branch_with_nested_smux(start_id: str, barrier: set, extra_stop: Set[str]) -> List[Tuple[str, Any]]:
         res: List[Tuple[str, Any]] = []
         cur, steps, local_seen = start_id, 0, set()
-
         while cur and cur not in barrier and steps < MAX_BACK:
             if cur in extra_stop:
                 dprint(f"    stop branch at {nname(cur)} (hit LCA/trunk)")
                 break
-
             t = ntype(cur)
-            if t in BRANCH_STOPS:
-                dprint(
-                    f"    stop branch at {cur} [{t} {nname(cur)}] (BRANCH_STOP)")
+            if t in BRANCH_STOPS or cur in local_seen:
+                dprint(f"    stop branch at {nname(cur)} [{t}]")
                 break
-            if cur in local_seen:
-                dprint(f"    stop branch at {cur} (local cycle)")
-                break
-
             if is_smux(cur):
-                dprint(f"    hit nested sMux at {cur} [{nname(cur)}], recurse")
-                nested = build_smux_block_recursive(
+                dprint(f"    nested sMux {nname(cur)}, recurse")
+                nested_block, avoid_children = build_smux_block_recursive(
                     cur, barrier | local_seen | {cur})
-                res.append(("smux", nested))
-                break  # 嵌套块负责更上游，当前线到此为止
+                res.append(("smux", nested_block))
+                break  # 嵌套块内会继续往上，不在此分支继续
             else:
                 res.append(("node", cur))
-
             local_seen.add(cur)
             steps += 1
-
             preds = [p for (p, _) in in_prev.get(cur, []) if p not in barrier]
             if not preds:
                 break
-            nxt = choose_pred(preds)
-            if not nxt:
-                break
-            cur = nxt
+            cur = choose_pred(preds)
+        return res  # 近→远
 
-        return res  # 近→远的条目序列
-
-    # ---------- 构建“单个 sMux 内部块”（LCA/主干感知 + 分支嵌套） ----------
-    def build_smux_block_recursive(smux_id: str, barrier: set) -> Dict[str, Any]:
+    # 构建单个 sMux 块；返回 (块对象, 需要避免作为“子嵌套”的 smux 集合)
+    def build_smux_block_recursive(smux_id: str, barrier: set) -> Tuple[Dict[str, Any], Set[str]]:
         blk: Dict[str, Any] = {"name": nname(smux_id)}
         starts = smux_inputs_master_first(smux_id)
 
-        # 计算 LCA（主干节点）：以 master 链为参考，secondary 碰到的第一个公共点
+        # ====== LCA 计算（关键改动）======
         lca: Optional[str] = None
+        avoid_children: Set[str] = set()  # 如果 LCA 是 smux，把它放到这里，禁止后续把它作为子嵌套
         if len(starts) == 2 and starts[0] and starts[1]:
             master_chain = collect_up_line_nodes(
                 starts[0], barrier | {smux_id})
             master_set = set(master_chain)
             sec_cur, steps = starts[1], 0
-            while sec_cur and sec_cur not in barrier and steps < MAX_BACK:
+            while sec_cur and sec_cur not in (barrier | {smux_id}) and steps < MAX_BACK:
                 if sec_cur in master_set:
                     lca = sec_cur
                     break
@@ -1215,16 +1191,19 @@ def parse_datapath(ctx, *, cfg: Dict[str, Any] = None) -> Dict[str, Any]:
                 steps += 1
         if lca:
             dprint(
-                f"    LCA(trunk) detected for {nname(smux_id)}: {nname(lca)}")
+                f"    LCA for {nname(smux_id)} = {nname(lca)} [{ntype(lca)}]")
+            if is_smux(lca):
+                # LCA 本身是 sMux：它属于主干，不能被嵌套到当前 smux 块中
+                avoid_children.add(lca)
 
-        # 先 master 分支（止步于 LCA，不包含 LCA）
+        # master 分支（止步于 LCA，不含 LCA）
         inner_lvl = 1
         if len(starts) >= 1 and starts[0]:
             stop_set = {lca} if lca else set()
             seq = walk_branch_with_nested_smux(
                 starts[0], barrier | {smux_id}, stop_set)
             dprint(
-                f"    master branch entries: {[('smux' if k=='smux' else nname(v)) for k,v in seq]}")
+                f"    master entries: {[('smux' if k == 'smux' else nname(v)) for k, v in seq]}")
             for kind, payload in seq:
                 if kind == "node":
                     uid = payload
@@ -1234,13 +1213,13 @@ def parse_datapath(ctx, *, cfg: Dict[str, Any] = None) -> Dict[str, Any]:
                     blk[f"smux_lvl{inner_lvl}"] = payload
                     inner_lvl += 1
 
-        # 再 secondary 分支（同样止步于 LCA，不包含 LCA）
+        # secondary 分支（止步于 LCA，不含 LCA）
         if len(starts) >= 2 and starts[1]:
             stop_set = {lca} if lca else set()
             seq = walk_branch_with_nested_smux(
                 starts[1], barrier | {smux_id}, stop_set)
             dprint(
-                f"    secondary branch entries: {[('smux' if k=='smux' else nname(v)) for k,v in seq]}")
+                f"    secondary entries: {[('smux' if k == 'smux' else nname(v)) for k, v in seq]}")
             for kind, payload in seq:
                 if kind == "node":
                     uid = payload
@@ -1250,57 +1229,50 @@ def parse_datapath(ctx, *, cfg: Dict[str, Any] = None) -> Dict[str, Any]:
                     blk[f"smux_lvl{inner_lvl}"] = payload
                     inner_lvl += 1
 
-        return blk
+        return blk, avoid_children
 
-    # ---------- 仅当“紧邻”下一个节点就是 sMux 时，才在主路径里嵌套 ----------
-    def next_adjacent_smux_index(path: List[str], i: int) -> Optional[int]:
-        j = i + 1
-        if j < len(path) - 1 and ntype(path[j]) == "smux":
-            dprint(
-                f"    found adjacent sMux at path[{j}] = {path[j]} [{nname(path[j])}]")
-            return j
-        return None
-
+    # 只有当“紧邻的下一个节点是 sMux 且不在 avoid 集合中”才做子嵌套
     def build_smux_chain_on_main(path: List[str], i: int, barrier: set) -> Tuple[Dict[str, Any], int]:
         cur_smux = path[i]
-        dprint(
-            f"build_smux_chain: i={i}, smux={cur_smux} [{nname(cur_smux)}], barrier size={len(barrier)}")
-        cur_block = build_smux_block_recursive(cur_smux, barrier)
-        j = next_adjacent_smux_index(path, i)
-        if j is not None:
-            between = set(path[i+1: j+1])
+        dprint(f"build_smux_chain: i={i}, smux={nname(cur_smux)}")
+        cur_block, avoid_children = build_smux_block_recursive(
+            cur_smux, barrier)
+
+        j = i + 1
+        if j < len(path) - 1 and ntype(path[j]) == "smux" and path[j] not in avoid_children:
+            # 只有“紧邻 sMux 且不在 avoid 集合里”才嵌套
             child_block, j2 = build_smux_chain_on_main(
-                path, j, barrier | between)
+                path, j, barrier | set(path[i+1:j+1]))
             cur_block["smux_lvl2"] = child_block
             j = j2
         else:
+            # 相邻的是主干 / 或相邻 sMux 是 LCA（在 avoid 集里）：不嵌套
             j = i
         return cur_block, j
 
-    # ---------- 主流程：以每个 OUT 为入口 ----------
+    # 主流程：以每个 OUT 为入口
     entries = [oid for oid, at in objects_by_id.items() if ntype(oid)
                == "ssn_bus_data_out"]
     dprint(
         f"FOUND {len(entries)} ssn_bus_data_out entries: {[nname(x) for x in entries]}")
-
     datapaths: Dict[str, Any] = {}
     dp_idx = 0
 
     for ei, bus_out_id in enumerate(entries):
         dprint("=" * 70)
-        dprint(
-            f"[ENTRY {ei}] start from OUT {bus_out_id} [{nname(bus_out_id)}]")
+        dprint(f"[ENTRY {ei}] start from OUT {nname(bus_out_id)}")
 
         seen = {bus_out_id}
         prev: Dict[str, str] = {}
         q = deque([bus_out_id])
         in_id: Optional[str] = None
 
+        # 反向 BFS 到最近 IN
         while q:
             u = q.popleft()
             if ntype(u) == "ssn_bus_data_in":
                 in_id = u
-                dprint(f"  reached IN at {u} [{nname(u)}]")
+                dprint(f"  reached IN at {nname(u)}")
                 break
             for p in ordered_predecessors(u):
                 if p not in seen:
@@ -1308,13 +1280,13 @@ def parse_datapath(ctx, *, cfg: Dict[str, Any] = None) -> Dict[str, Any]:
                     prev[p] = u
                     q.append(p)
                     dprint(
-                        f"    enqueue {p} [{ntype(p)} {nname(p)}], prev[{p}]={u}")
+                        f"    enqueue {nname(p)} [{ntype(p)}], prev={nname(u)}")
 
         if not in_id:
-            dprint("  !!! no ssn_bus_data_in reachable, skip this OUT")
+            dprint("  !!! no ssn_bus_data_in reachable, skip")
             continue
 
-        # 构造 OUT→…→IN 主路径
+        # 主路径（OUT→…→IN）
         path_in_to_out: List[str] = []
         cur = in_id
         while True:
@@ -1340,14 +1312,13 @@ def parse_datapath(ctx, *, cfg: Dict[str, Any] = None) -> Dict[str, Any]:
         while i < len(path) - 1:
             nid = path[i]
             t = ntype(nid)
-            dprint(
-                f"ORDER STEP: path[{i}] = {nid} [{t} {nname(nid)}], lvl={lvl}")
+            dprint(f"ORDER STEP: path[{i}] = {nname(nid)} [{t}], lvl={lvl}")
 
             if t == "smux":
                 block, j = build_smux_chain_on_main(
                     path, i, barrier_seen.copy())
                 order[f"sMux_lvl{lvl}"] = block
-                dprint(f"  write order key sMux_lvl{lvl}, jump i {i} -> {j+1}")
+                dprint(f"  write sMux_lvl{lvl}, jump {i}->{j+1}")
                 lvl += 1
                 i = j + 1
                 barrier_seen.update(path[:i])
@@ -1355,7 +1326,7 @@ def parse_datapath(ctx, *, cfg: Dict[str, Any] = None) -> Dict[str, Any]:
 
             key = f"{pref(t)}_lvl{lvl}"
             order[key] = nname(nid)
-            dprint(f"  write order key {key} = {nname(nid)}")
+            dprint(f"  write {key} = {nname(nid)}")
             lvl += 1
             barrier_seen.add(nid)
             i += 1

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <mxfile host="Electron" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/28.0.6 Chrome/138.0.7204.100 Electron/37.2.3 Safari/537.36" version="28.0.6">
   <diagram name="第 1 页" id="upj8EfLaXYytrnwQBV8A">
-    <mxGraphModel dx="7274" dy="-587" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+    <mxGraphModel dx="4582" dy="-2522" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -978,11 +978,6 @@
         <mxCell id="UtDKDTrZTIdbfCZ-fkOR-243" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;" edge="1" parent="1" source="UtDKDTrZTIdbfCZ-fkOR-245" target="UtDKDTrZTIdbfCZ-fkOR-306">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="UtDKDTrZTIdbfCZ-fkOR-244" value="&lt;span style=&quot;font-size: 22px;&quot;&gt;secondary_bus_data_in&lt;/span&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="UtDKDTrZTIdbfCZ-fkOR-243">
-          <mxGeometry x="-0.3443" y="8" relative="1" as="geometry">
-            <mxPoint as="offset" />
-          </mxGeometry>
-        </mxCell>
         <object label="PHY_SUB" type="ext_core" id="UtDKDTrZTIdbfCZ-fkOR-245">
           <mxCell style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=40;" vertex="1" parent="1">
             <mxGeometry x="1130" y="12327" width="1080" height="753" as="geometry" />
@@ -1211,14 +1206,6 @@
         <mxCell id="UtDKDTrZTIdbfCZ-fkOR-298" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="UtDKDTrZTIdbfCZ-fkOR-301" target="UtDKDTrZTIdbfCZ-fkOR-252">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="UtDKDTrZTIdbfCZ-fkOR-299" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.25;entryDx=0;entryDy=0;" edge="1" parent="1" source="UtDKDTrZTIdbfCZ-fkOR-301" target="UtDKDTrZTIdbfCZ-fkOR-306">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="UtDKDTrZTIdbfCZ-fkOR-300" value="&lt;span style=&quot;font-size: 22px;&quot;&gt;master_bus_data_in&lt;/span&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="UtDKDTrZTIdbfCZ-fkOR-299">
-          <mxGeometry x="0.3899" y="8" relative="1" as="geometry">
-            <mxPoint as="offset" />
-          </mxGeometry>
-        </mxCell>
         <object label="" type="smux" id="UtDKDTrZTIdbfCZ-fkOR-301">
           <mxCell style="rounded=1;absoluteArcSize=1;html=1;arcSize=10;" vertex="1" parent="1">
             <mxGeometry x="2045.0100000000002" y="11690" width="154.98908116385917" height="310.93" as="geometry" />
@@ -1227,9 +1214,9 @@
         <mxCell id="UtDKDTrZTIdbfCZ-fkOR-302" value="Multiplexer(from_ddr)" style="html=1;shape=mxgraph.er.anchor;whiteSpace=wrap;fontSize=22;" vertex="1" parent="UtDKDTrZTIdbfCZ-fkOR-301">
           <mxGeometry x="41.35" y="138.72" width="72.28" height="31.28" as="geometry" />
         </mxCell>
-        <mxCell id="UtDKDTrZTIdbfCZ-fkOR-303" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.25;entryDx=0;entryDy=0;exitX=0;exitY=0.25;exitDx=0;exitDy=0;" edge="1" parent="1" source="UtDKDTrZTIdbfCZ-fkOR-306" target="UtDKDTrZTIdbfCZ-fkOR-308">
+        <mxCell id="UtDKDTrZTIdbfCZ-fkOR-303" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.25;entryDx=0;entryDy=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" edge="1" parent="1" source="UtDKDTrZTIdbfCZ-fkOR-313" target="UtDKDTrZTIdbfCZ-fkOR-308">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="870" y="11970.93" as="sourcePoint" />
+            <mxPoint x="760" y="11980" as="sourcePoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="UtDKDTrZTIdbfCZ-fkOR-304" value="&lt;span style=&quot;font-size: 22px;&quot;&gt;master_bus_data_in&lt;/span&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="UtDKDTrZTIdbfCZ-fkOR-303">
@@ -1240,12 +1227,15 @@
         <mxCell id="UtDKDTrZTIdbfCZ-fkOR-305" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="UtDKDTrZTIdbfCZ-fkOR-306" target="UtDKDTrZTIdbfCZ-fkOR-250">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <object label="" type="smux" id="UtDKDTrZTIdbfCZ-fkOR-306">
+        <mxCell id="UtDKDTrZTIdbfCZ-fkOR-315" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.25;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="UtDKDTrZTIdbfCZ-fkOR-306" target="UtDKDTrZTIdbfCZ-fkOR-313">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <object label="" type="pp" id="UtDKDTrZTIdbfCZ-fkOR-306">
           <mxCell style="rounded=1;absoluteArcSize=1;html=1;arcSize=10;" vertex="1" parent="1">
             <mxGeometry x="1290" y="11859.07" width="154.98908116385917" height="310.93" as="geometry" />
           </mxCell>
         </object>
-        <mxCell id="UtDKDTrZTIdbfCZ-fkOR-307" value="Multiplexer(from_phy_sub)" style="html=1;shape=mxgraph.er.anchor;whiteSpace=wrap;fontSize=22;" vertex="1" parent="UtDKDTrZTIdbfCZ-fkOR-306">
+        <mxCell id="UtDKDTrZTIdbfCZ-fkOR-307" value="dddd" style="html=1;shape=mxgraph.er.anchor;whiteSpace=wrap;fontSize=22;" vertex="1" parent="UtDKDTrZTIdbfCZ-fkOR-306">
           <mxGeometry x="41.35" y="138.72" width="72.28" height="31.28" as="geometry" />
         </mxCell>
         <object label="" type="smux" id="UtDKDTrZTIdbfCZ-fkOR-308">
@@ -1267,6 +1257,11 @@
             <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
+        <object label="pipeline(to_cpu_cluster)" type="pp" id="UtDKDTrZTIdbfCZ-fkOR-313">
+          <mxCell style="rounded=0;whiteSpace=wrap;html=1;fontSize=21;rotation=0;" vertex="1" parent="1">
+            <mxGeometry x="754.9899999999999" y="11932" width="230" height="60" as="geometry" />
+          </mxCell>
+        </object>
       </root>
     </mxGraphModel>
   </diagram>

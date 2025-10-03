@@ -93,32 +93,60 @@ ssn_stream:
         fifo_lvl3:  FIFO(m2)
         pp_lvl4:  pipeline(m2)
         fifo_lvl5:  FIFO(m3)
+    DATAPATH_6:
+      output_bus_width:  50
+      connections:
+        bus_clock_in:  ssn_bus_clock
+        bus_data_in:  ssn_bus_data_in[49:0]
+        bus_data_out:  ssn_bus_data_out[49:0]
+      order:
+        op_lvl0:  OutputPipeline(id1)
+        sh_lvl1:  ScanHost(type1)
+        sMux_lvl2:
+          name:  Multiplexer(from_cpu_cluster)
+          pp_lvl1:  pipeline(to_cpu_cluster)
+          ext_core_lvl2:  CPU_CLUSTER
+          pp_lvl3:  pipeline(to_cpu_cluster)
+        pp_lvl3:  pipeline(to_cpu_cluster)
+        pp_lvl4:  dddd
+        ext_core_lvl5:  PHY_SUB
+        pp_lvl6:  pipeline(to_phy_sub)
+        sMux_lvl7:
+          name:  Multiplexer(from_ddr)
+          ext_core_lvl1:  DDR
+          pp_lvl2:  pipeline(to_ddr)
+        sMux_lvl8:
+          name:  Multiplexer(from_psp_sub)
+          ext_core_lvl1:  PSP_SUB
+          pp_lvl2:  pipeline(to_psp_sub)
+        sMux_lvl9:
+          name:  Multiplexer(from_hperi)
+          ext_core_lvl1:  HPERI
+          pp_lvl2:  pipeline(to_hperi)
+        sMux_lvl10:
+          name:  Multiplexer(from_aon)
+          ext_core_lvl1:  AON
+          pp_lvl2:  pipeline(to_aon)
+        rppl_lvl11:  Receiver1xPipeline(id1)
   INSTRUMENTS:
     EDT:
       INT_EDT:
         ShiftPowerOptions:
           present:  on
           full_control:  off
-          min_switching_threshold_percentage:  10
+          min_switching_threshold_percentage:  5
         Compactor:
           pipeline_logic_levels_in_compactor:  2
-        Connection:
-          mode_enable:  2
-          ssh_chain_group:  edt
-          EdtChannelsIn3_1:
-            insert_lockup_cell:  on
-            InputPipelineStage:
-              parent_instance:  block1
-          EdtChannelsOut3_1:
-            insert_lockup_cell:  on
-            OutputPipelineStage:
-              parent_instance:  block1
         Controller:
           separate_control_data_channels:  on
           scan_chain_count:  1000
           longest_chain_range:  100, 300
-          input_channel_count:  3
-          output_channel_count:  3
+          input_channel_count:  10
+          output_channel_count:  10
+        HighCompressionConfiguration:
+          present:  on
+          input_channel_count:  1
+          output_channel_count:  1
       EXT_EDT:
         ShiftPowerOptions:
           present:  on
@@ -144,31 +172,14 @@ ssn_stream:
     SCAN_HOST:
       ScanHost(type1):
         Controller:
-          parent_instance:  instance_name
-          max_scan_en_mcp:  32
-          max_edt_update_mcp:  32
+          max_scan_en_mcp:  50
+          max_edt_update_mcp:  50
           use_clock_shaper_cell:  on
-          support_from_scan_out_le_strobing:  off
-        chain_groups(GPS_1):
-          input_chain_count:  2
-          output_chain_count:  2
-          support_from_scan_out_le_strobing:  off
-        chain_groups(GPS_2):
-          input_chain_count:  2
-          output_chain_count:  2
-          support_from_scan_out_le_strobing:  off
-        Connection:
-          scan_en:  gps_1/scan_en, gps_2/scan_en
-          edt_update:  gps_2/edt_update, gps_2/edt_update
-          test_clock:  gps_1/test_clock, gps_2/test_clock
-          chain_groups(GPS_1):
-            to_scan_in:  gps_baseband_rtl1_controller_c1_edt_channels_in[1:0]
-            from_scan_out:  gps_baseband_rtl1_controller_c1_edt_channels_out[1:0]
-            instance:  u_gps_1
-          chain_groups(GPS_2):
-            to_scan_in:  gps_baseband_rtl1_controller_c1_edt_channels_in[1:0]
-            from_scan_out:  gps_baseband_rtl1_controller_c1_edt_channels_out[1:0]
-            instance:  u_gps_2
+          support_from_scan_out_le_strobing:  on
+          high_compression_input_channel_count:  1
+          high_compression_output_channel_count:  1
+          use_high_compression_channel_count_in_bypass_mode:  on
+          scan_signals_bypass:  on
       ScanHost(type2):
         OnChipCompareMode:
           present:  on
