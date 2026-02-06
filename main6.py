@@ -55,15 +55,6 @@ def to_int_if_possible(v: str) -> Any:
             pass
     return vv
 
-def _trim_unmatched_quotes(v: str) -> str:
-    v = v.strip()
-    # remove a single leading or trailing solitary quote
-    if len(v) >= 1 and v[0] in ('"', "'") and (len(v) == 1 or v.count(v[0]) % 2 == 1):
-        v = v[1:]
-    if len(v) >= 1 and v[-1] in ('"', "'") and (len(v) == 1 or v.count(v[-1]) % 2 == 1):
-        v = v[:-1]
-    return v.strip()
-
 def _sanitize_value_quotes(v: str) -> str:
     """去外层成对引号，再清开/闭的孤儿引号；兼容弯引号。"""
     v = v.strip()
@@ -210,152 +201,6 @@ def parse_graph(xml_path: str):
         "get_pretty_label": get_pretty_label,
         "get_node_attr": get_node_attr,
     }
-
-# --------------------------------------------------------------------------------------
-# TAP (kept from earlier version)
-# --------------------------------------------------------------------------------------
-SIGS_PRIMARY = ["TDI", "TMS", "TCK", "TRST", "TDO"]
-SIGS_WITH_EN = SIGS_PRIMARY + ["TDO_EN"]
-def parse_taps(ctx) -> Dict[str, Dict]:
-    objects_by_id = ctx["objects_by_id"]
-    cells_by_id = ctx["cells_by_id"]
-    children_by_parent = ctx["children_by_parent"]
-    edges = ctx["edges"]
-    get_pretty_label = ctx["get_pretty_label"]
-
-    def is_triangle(node_id: str) -> bool:
-        c = cells_by_id.get(node_id)
-        if c and "triangle" in (c.get("style") or ""):
-            return True
-        for ch in children_by_parent.get(node_id, []):
-            if "triangle" in (ch.get("style") or ""):
-                return True
-        return False
-
-    def neighbor_edges(node_id: str):
-        for e in edges:
-            if e["source"] == node_id or e["target"] == node_id:
-                yield e
-
-    # find TAP objects
-    taps = []
-    for oid, at in objects_by_id.items():
-        if (at.get("type") or "").upper() == "TAP":
-            taps.append({"id": oid, "name": at.get("label", "TAP1"),
-                        "polarity": at.get("tdo_en_polarity", "active_high")})
-    if not taps:
-        for oid, at in objects_by_id.items():
-            lbl = (at.get("label") or "").strip()
-            if lbl.upper().startswith("TAP"):
-                taps.append({"id": oid, "name": lbl, "polarity": at.get(
-                    "tdo_en_polarity", "active_high")})
-
-    # pre-index signal source nodes by attribute value == SIG
-    signal_sources: Dict[str, List[str]] = {s: [] for s in SIGS_PRIMARY}
-    for oid, at in objects_by_id.items():
-        lbl = at.get("label")
-        if not lbl:
-            continue
-        for k, v in at.items():
-            if v in SIGS_PRIMARY:
-                signal_sources[v].append(oid)
-                break
-
-    out_per_tap: Dict[str, Dict] = {}
-
-    for tap in taps:
-        tap_id, tap_name, polarity = tap["id"], tap["name"] or "TAP", tap["polarity"] or "active_high"
-        iface_ids: Dict[str, Optional[str]] = {s: None for s in SIGS_WITH_EN}
-        iface_names: Dict[str, str] = {}
-
-        # match by edge labels first
-        for e in neighbor_edges(tap_id):
-            lbl = (e.get("label") or "").strip()
-            if not lbl:
-                continue
-            key = lbl.upper()
-            if key in (s.upper() for s in SIGS_WITH_EN):
-                other = e["target"] if e["source"] == tap_id else e["source"]
-                if other:
-                    iface_ids[key] = other
-                    iface_names[key] = get_pretty_label(other)
-        # heuristic fill
-        for sig in ["TCK", "TMS", "TDI", "TRST", "TDO", "TDO_EN"]:
-            if not iface_ids.get(sig):
-                for e in neighbor_edges(tap_id):
-                    other = e["target"] if e["source"] == tap_id else e["source"]
-                    if other and is_triangle(other):
-                        name = get_pretty_label(other).lower()
-                        if (sig == "TDO_EN" and "tdo_en" in name) or (sig != "TDO_EN" and sig.lower() in name):
-                            iface_ids[sig] = other
-                            iface_names[sig] = get_pretty_label(other)
-                            break
-
-        # resolve TAP_PORTS
-        ports_names: Dict[str, str] = {s: "" for s in SIGS_PRIMARY}
-        for sig in SIGS_PRIMARY:
-            tri = iface_ids.get(sig)
-            chosen = None
-            if tri:
-                for e in neighbor_edges(tri):
-                    other = e["target"] if e["source"] == tri else e["source"]
-                    if not other:
-                        continue
-                    at = objects_by_id.get(other)
-                    if at:
-                        for k, v in at.items():
-                            if v == sig:
-                                chosen = other
-                                break
-                    if chosen:
-                        break
-            if not chosen and signal_sources[sig]:
-                chosen = signal_sources[sig][0]
-            if chosen:
-                ports_names[sig] = get_pretty_label(chosen)
-
-        out_per_tap[tap_name] = {
-            "TAP_PORTS_ATTRIBUTE": {
-                "MBIST_CHIP_IJTAG_TDI": ports_names["TDI"],
-                "MBIST_CHIP_IJTAG_TMS": ports_names["TMS"],
-                "MBIST_CHIP_IJTAG_TCK": ports_names["TCK"],
-                "MBIST_CHIP_IJTAG_TRST": ports_names["TRST"],
-                "MBIST_CHIP_IJTAG_TDO": ports_names["TDO"],
-            },
-            "TAP_PORTS": {
-                "MBIST_CHIP_IJTAG_TDI": ports_names["TDI"],
-                "MBIST_CHIP_IJTAG_TMS": ports_names["TMS"],
-                "MBIST_CHIP_IJTAG_TCK": ports_names["TCK"],
-                "MBIST_CHIP_IJTAG_TRST": ports_names["TRST"],
-                "MBIST_CHIP_IJTAG_TDO": ports_names["TDO"],
-            },
-            "TAP_INTERFACE": {
-                "MBIST_CHIP_IJTAG_TCK": iface_names.get("TCK", ""),
-                "MBIST_CHIP_IJTAG_TMS": iface_names.get("TMS", ""),
-                "MBIST_CHIP_IJTAG_TDI": iface_names.get("TDI", ""),
-                "MBIST_CHIP_IJTAG_TRST": iface_names.get("TRST", ""),
-                "MBIST_CHIP_IJTAG_TDO": iface_names.get("TDO", ""),
-                "MBIST_CHIP_IJTAG_TDO_EN": iface_names.get("TDO_EN", ""),
-                "MBIST_CHIP_IJTAG_TDO_EN_POLARITY": polarity,
-            },
-        }
-    return out_per_tap
-
-
-# --------------------------------------------------------------------------------------
-# EDT / ScanHost (INSTRUMENTS)
-# helpers for dynamic panels
-# --------------------------------------------------------------------------------------
-def _panel_title(cell_value: Optional[str]) -> str:
-    """HTML -> title (第一行非空文本)；保留原字面（区分大小写），用于当作 key。"""
-    title, _ = split_panel(cell_value or "")
-    return title.strip()
-
-
-def _panel_kv(cell_value: Optional[str]) -> Dict[str, Any]:
-    """HTML -> {k:v}，保留原字段名；不重命名键。"""
-    _, kv_lines = split_panel(cell_value or "")
-    return parse_kv_lines(kv_lines)
 
 # --------------------------------------------------------------------------------------
 # EDT / ScanHost (INSTRUMENTS)  — DYNAMIC
@@ -589,83 +434,9 @@ def _postprocess_titles_chain_groups(node: Any) -> Any:
             out[f"chain_groups({g})"] = sub
     return out
 
-def nest_panels_by_arrows(parent_oid: str,
-                          entry: Dict[str, Any],
-                          panel_id2title: Dict[str, str],
-                          edges: List[Dict[str, Optional[str]]],
-                          only_when_src_title_starts: Optional[str] = None) -> Dict[str, Any]:
-    """
-    同一分组内：A->B 则把顶层 B 嵌到 A 下（A[B] = ...），然后从顶层删 B；仅一级。
-    若 only_when_src_title_starts 指定，比如 "connection"，则仅当 A 标题以此开头才嵌。
-    """
-    local_ids = set(panel_id2title.keys())
-    nested_targets = set()
-
-    for e in edges:
-        s, t = e.get("source"), e.get("target")
-        if not s or not t:
-            continue
-        if s not in local_ids or t not in local_ids:
-            continue
-        src_title = panel_id2title[s]
-        tgt_title = panel_id2title[t]
-        if only_when_src_title_starts and not src_title.lower().startswith(only_when_src_title_starts):
-            continue
-        if src_title not in entry or tgt_title not in entry:
-            continue
-        src_dict = entry.setdefault(src_title, {})
-        tgt_payload = entry[tgt_title]
-        box = src_dict.setdefault(tgt_title, {})
-        if isinstance(box, dict) and isinstance(tgt_payload, dict):
-            for k, v in tgt_payload.items():
-                box.setdefault(k, v)
-        nested_targets.add(tgt_title)
-
-    for ttitle in nested_targets:
-        entry.pop(ttitle, None)
-    return entry
-
-
-# --------------------------------------------------------------------------------------
-# parse instruments 
-# --------------------------------------------------------------------------------------
-def parse_instruments(ctx) -> Dict[str, Dict]:
-    objects_by_id = ctx["objects_by_id"]
-    children_by_parent = ctx["children_by_parent"]
-    edges = ctx["edges"]
-    get_pretty_label = ctx["get_pretty_label"]
-
-    buckets: Dict[str, Dict[str, Any]] = defaultdict(dict)
-
-    def type_bucket_name(raw_type: str) -> str:
-        t = (raw_type or "").lower()
-        if t == "edt":
-            return "EDT"
-        if t in ("sh", "scanhost"):
-            return "SCAN_HOST"
-        return (raw_type or "MISC").upper()
-
-    for oid, at in objects_by_id.items():
-        t = at.get("type") or ""
-        name = get_pretty_label(oid) or at.get("label") or oid
-
-        # 收集面板
-        panels, id2title = _collect_panels(children_by_parent, oid)
-        if not panels:
-            continue  # 没有 k=v 的面板就不算“有内容”
-
-        # 箭头驱动的多级嵌套 + ChainGroup 后处理
-        nested = _build_hierarchy_by_edges(panels, id2title, edges)
-        nested = _postprocess_titles_chain_groups(nested)
-
-        buckets[type_bucket_name(t)][name] = nested
-
-    return buckets
-
 # --------------------------------------------------------------------------------------
 # SSN stream datapath
 # --------------------------------------------------------------------------------------
-
 def parse_datapath(ctx, *, cfg: Dict[str, Any] = None) -> Dict[str, Any]:
     cfg = cfg or {}
     DEBUG: bool = bool(cfg.get("debug", True))
@@ -1046,10 +817,6 @@ def parse_drawio(xml_path: str) -> Dict[str, Any]:
     dp = parse_datapath(ctx, cfg={"debug": True, "sibling_smux_when_cascaded": True})
     if dp:
         ssn_stream["DATAPATH"] = dp
-
-    instruments = parse_instruments(ctx)
-    if instruments:
-        ssn_stream["INSTRUMENTS"] = instruments
 
     if ssn_stream:
         out["ssn_stream"] = ssn_stream
