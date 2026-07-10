@@ -508,12 +508,64 @@ def to_yaml(data: Dict) -> str:
         return lines
     return "\n".join(emit(data)) + "\n"
 
+def debug_dump_ctx(ctx, limit=10):
+    objects_by_id = ctx["objects_by_id"]
+    cells_by_id = ctx["cells_by_id"]
+    children_by_parent = ctx["children_by_parent"]
+    get_type = ctx["get_type"]
+    get_label = ctx["get_label"]
+
+    print("\n==== [OBJECTS] sample ====")
+    for i, (oid, at) in enumerate(list(objects_by_id.items())[:limit]):
+        print(
+            f"- object id={oid} type={at.get('type')} label={strip_html(at.get('label'))} clock={at.get('clock')}")
+
+    print("\n==== [CELLS] sample ====")
+    for i, (cid, at) in enumerate(list(cells_by_id.items())[:limit]):
+        kind = "edge" if at.get("edge") == "1" else (
+            "vertex" if at.get("vertex") == "1" else "cell")
+        print(
+            f"- mxCell id={cid} kind={kind} parent={at.get('parent')} source={at.get('source')} target={at.get('target')} value={strip_html(at.get('value'))[:80]}")
+
+    print("\n==== [CHILDREN_BY_PARENT] sample ====")
+    # 打印前几个 parent 以及它的孩子数量
+    for i, (pid, kids) in enumerate(list(children_by_parent.items())[:limit]):
+        print(f"- parent={pid} has {len(kids)} children")
+        # 展开看前几个孩子
+        for ch in kids[:3]:
+            ck = "edge" if ch.get("edge") == "1" else (
+                "vertex" if ch.get("vertex") == "1" else "cell")
+            print(
+                f"    * child id={ch.get('id')} kind={ck} value={strip_html(ch.get('value'))[:80]} style={(ch.get('style') or '')[:60]}")
+        if len(kids) > 3:
+            print("    * ...")
+
+    print("\n==== [EDGE LABEL CHECK] ====")
+    # 专门找 edge，并看看它们下面有没有子 vertex 当 label
+    count = 0
+    for cid, at in cells_by_id.items():
+        if at.get("edge") != "1":
+            continue
+        kids = children_by_parent.get(cid, [])
+        labels = []
+        for ch in kids:
+            if ch.get("vertex") == "1":
+                v = strip_html(ch.get("value"))
+                if v:
+                    labels.append(v)
+        if labels:
+            print(f"- edge {cid} label(s): {labels}")
+            count += 1
+        if count >= limit:
+            break
+
 # --------------------------------------------------------------------------------------
 # Main entry
 # --------------------------------------------------------------------------------------
 def parse_drawio(xml_path: str) -> Dict[str, Any]:
     ctx = parse_graph(xml_path)
-
+    # debug_dump_ctx(ctx, limit=20)
+    
     out: Dict[str, Any] = {}
     out["#yaml"] = 'DFT_SPEC'
 

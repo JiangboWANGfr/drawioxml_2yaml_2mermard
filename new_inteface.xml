@@ -1,0 +1,835 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="Electron" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/28.0.6 Chrome/138.0.7204.100 Electron/37.2.3 Safari/537.36" version="28.0.7">
+  <diagram name="test" id="Z3OwCKcs99pSfnJT11eu">
+    <mxGraphModel dx="2244" dy="1780" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="4ZF9yXko_bx4VQUTtySf-0" />
+        <mxCell id="4ZF9yXko_bx4VQUTtySf-1" parent="4ZF9yXko_bx4VQUTtySf-0" />
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-0" value="SSN&#xa;OutputPipeline" style="dftsIP_chipBody=1;shape=rectangle;html=1;whiteSpace=wrap;connectable=0;rounded=8;strokeWidth=1;fontSize=20;rotation=0;verticalAlign=top;spacingLeft=0;spacingTop=0;spacingRight=0;spacingBottom=0;dftsIP_type=ssn_outputpipeline;;" connectable="0" vertex="1" parent="4ZF9yXko_bx4VQUTtySf-1">
+          <mxGeometry x="4717" y="790" width="400" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-1" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=data_in;dftsIP_pin_direction=input;dftsIP_pin_location=west;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;points=[[0,0.5,0,0,0]];" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-0">
+          <mxGeometry y="0.3333333333333333" width="26" height="8" relative="1" as="geometry">
+            <mxPoint x="-26" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-2" value="bus_data_in" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;align=left;verticalAlign=middle;;rotation=0" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-1">
+          <mxGeometry x="1" y="0.5" relative="1" as="geometry">
+            <mxPoint x="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-3" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=clock_in;dftsIP_pin_direction=input;dftsIP_pin_location=west;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;points=[[0,0.5,0,0,0]];" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-0">
+          <mxGeometry y="0.6666666666666666" width="26" height="8" relative="1" as="geometry">
+            <mxPoint x="-26" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-4" value="bus_clock_in" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;align=left;verticalAlign=middle;;rotation=0" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-3">
+          <mxGeometry x="1" y="0.5" relative="1" as="geometry">
+            <mxPoint x="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-5" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=data_out;dftsIP_pin_direction=output;dftsIP_pin_location=east;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;points=[[1,0.5,0,0,0]];" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-0">
+          <mxGeometry x="1" y="0.5" width="26" height="8" relative="1" as="geometry">
+            <mxPoint y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-6" value="bus_data_out" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;align=right;verticalAlign=middle;;rotation=0" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-5">
+          <mxGeometry y="0.5" relative="1" as="geometry">
+            <mxPoint x="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-7" value="ssn_outputpipeline_inst_1" style="dftsIP_instanceLabel=1;shape=label;html=1;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=14;resizable=0;rotatable=0;connectable=0;movable=0;rotation=0;" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-0">
+          <mxGeometry y="1" width="400" height="24" relative="1" as="geometry">
+            <mxPoint y="6" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <UserObject label="SSN&#xa;ScanHost" ssh_id="11" dftsIP_type="ssn_scanhost" occ_present="on" id="xq7kKVv2x70j9UhpzVBB-8">
+          <mxCell style="dftsIP_chipBody=1;shape=rectangle;html=1;whiteSpace=wrap;connectable=0;rounded=8;strokeWidth=1;fontSize=20;rotation=0;verticalAlign=top;spacingLeft=0;spacingTop=0;spacingRight=0;spacingBottom=0;dftsIP_type=ssn_scanhost;;" connectable="0" vertex="1" parent="4ZF9yXko_bx4VQUTtySf-1">
+            <mxGeometry x="4057" y="690" width="500" height="350" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-9" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=data_in;dftsIP_pin_direction=input;dftsIP_pin_location=west;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;points=[[0,0.5,0,0,0]];" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-8">
+          <mxGeometry y="0.14285714285714285" width="26" height="8" relative="1" as="geometry">
+            <mxPoint x="-26" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-10" value="bus_data_in" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;align=left;verticalAlign=middle;;rotation=0" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-9">
+          <mxGeometry x="1" y="0.5" relative="1" as="geometry">
+            <mxPoint x="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-11" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=clock_in;dftsIP_pin_direction=input;dftsIP_pin_location=west;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;points=[[0,0.5,0,0,0]];" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-8">
+          <mxGeometry y="0.2857142857142857" width="26" height="8" relative="1" as="geometry">
+            <mxPoint x="-26" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-12" value="bus_clock_in" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;align=left;verticalAlign=middle;;rotation=0" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-11">
+          <mxGeometry x="1" y="0.5" relative="1" as="geometry">
+            <mxPoint x="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-13" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=clock_in;dftsIP_pin_direction=input;dftsIP_pin_location=west;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;points=[[0,0.5,0,0,0]];" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-8">
+          <mxGeometry y="0.42857142857142855" width="26" height="8" relative="1" as="geometry">
+            <mxPoint x="-26" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-14" value="edt_clock" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;align=left;verticalAlign=middle;;rotation=0" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-13">
+          <mxGeometry x="1" y="0.5" relative="1" as="geometry">
+            <mxPoint x="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-15" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=clock_in;dftsIP_pin_direction=input;dftsIP_pin_location=west;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;points=[[0,0.5,0,0,0]];" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-8">
+          <mxGeometry y="0.5714285714285714" width="26" height="8" relative="1" as="geometry">
+            <mxPoint x="-26" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-16" value="test_clock" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;align=left;verticalAlign=middle;;rotation=0" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-15">
+          <mxGeometry x="1" y="0.5" relative="1" as="geometry">
+            <mxPoint x="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-17" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=enable_in;dftsIP_pin_direction=input;dftsIP_pin_location=west;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;points=[[0,0.5,0,0,0]];" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-8">
+          <mxGeometry y="0.7142857142857143" width="26" height="8" relative="1" as="geometry">
+            <mxPoint x="-26" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-18" value="scan_en" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;align=left;verticalAlign=middle;;rotation=0" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-17">
+          <mxGeometry x="1" y="0.5" relative="1" as="geometry">
+            <mxPoint x="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-19" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=data_in;dftsIP_pin_direction=input;dftsIP_pin_location=west;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;points=[[0,0.5,0,0,0]];" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-8">
+          <mxGeometry y="0.8571428571428571" width="26" height="8" relative="1" as="geometry">
+            <mxPoint x="-26" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-20" value="to_scan_in" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;align=left;verticalAlign=middle;;rotation=0" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-19">
+          <mxGeometry x="1" y="0.5" relative="1" as="geometry">
+            <mxPoint x="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-21" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=data_out;dftsIP_pin_direction=output;dftsIP_pin_location=east;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;points=[[1,0.5,0,0,0]];" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-8">
+          <mxGeometry x="1" y="0.3333333333333333" width="26" height="8" relative="1" as="geometry">
+            <mxPoint y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-22" value="bus_data_out" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;align=right;verticalAlign=middle;;rotation=0" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-21">
+          <mxGeometry y="0.5" relative="1" as="geometry">
+            <mxPoint x="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-23" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=data_out;dftsIP_pin_direction=output;dftsIP_pin_location=east;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;points=[[1,0.5,0,0,0]];" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-8">
+          <mxGeometry x="1" y="0.6666666666666666" width="26" height="8" relative="1" as="geometry">
+            <mxPoint y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-24" value="from_scan_out" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;align=right;verticalAlign=middle;;rotation=0" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-23">
+          <mxGeometry y="0.5" relative="1" as="geometry">
+            <mxPoint x="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-25" value="ssn_scanhost_inst_1" style="dftsIP_instanceLabel=1;shape=label;html=1;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=14;resizable=0;rotatable=0;connectable=0;movable=0;rotation=0;" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-8">
+          <mxGeometry y="1" width="500" height="24" relative="1" as="geometry">
+            <mxPoint y="6" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-26" value="SSN&#xa;Multiplexer" style="dftsIP_chipBody=1;shape=rectangle;html=1;whiteSpace=wrap;connectable=0;rounded=8;strokeWidth=1;fontSize=20;rotation=0;verticalAlign=top;spacingLeft=0;spacingTop=0;spacingRight=0;spacingBottom=0;dftsIP_type=ssn_multiplexer;;" connectable="0" vertex="1" parent="4ZF9yXko_bx4VQUTtySf-1">
+          <mxGeometry x="3447" y="750" width="480" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-27" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=data_in;dftsIP_pin_direction=input;dftsIP_pin_location=west;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;points=[[0,0.5,0,0,0]];" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-26">
+          <mxGeometry y="0.25" width="26" height="8" relative="1" as="geometry">
+            <mxPoint x="-26" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-28" value="secondary_bus_data_in" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;align=left;verticalAlign=middle;;rotation=0" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-27">
+          <mxGeometry x="1" y="0.5" relative="1" as="geometry">
+            <mxPoint x="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-29" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=data_in;dftsIP_pin_direction=input;dftsIP_pin_location=west;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;points=[[0,0.5,0,0,0]];" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-26">
+          <mxGeometry y="0.5" width="26" height="8" relative="1" as="geometry">
+            <mxPoint x="-26" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-30" value="master_bus_data_in" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;align=left;verticalAlign=middle;;rotation=0" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-29">
+          <mxGeometry x="1" y="0.5" relative="1" as="geometry">
+            <mxPoint x="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-31" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=clock_in;dftsIP_pin_direction=input;dftsIP_pin_location=west;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;points=[[0,0.5,0,0,0]];" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-26">
+          <mxGeometry y="0.75" width="26" height="8" relative="1" as="geometry">
+            <mxPoint x="-26" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-32" value="bus_clock_in" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;align=left;verticalAlign=middle;;rotation=0" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-31">
+          <mxGeometry x="1" y="0.5" relative="1" as="geometry">
+            <mxPoint x="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-33" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=data_out;dftsIP_pin_direction=output;dftsIP_pin_location=east;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;points=[[1,0.5,0,0,0]];" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-26">
+          <mxGeometry x="1" y="0.5" width="26" height="8" relative="1" as="geometry">
+            <mxPoint y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-34" value="bus_data_out" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;align=right;verticalAlign=middle;;rotation=0" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-33">
+          <mxGeometry y="0.5" relative="1" as="geometry">
+            <mxPoint x="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-35" value="ssn_multiplexer_inst_1" style="dftsIP_instanceLabel=1;shape=label;html=1;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=14;resizable=0;rotatable=0;connectable=0;movable=0;rotation=0;" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-26">
+          <mxGeometry y="1" width="480" height="24" relative="1" as="geometry">
+            <mxPoint y="6" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-36" value="SSN_SLAVE" style="dftsIP_chipBody=1;shape=rectangle;html=1;whiteSpace=wrap;connectable=0;rounded=0;strokeWidth=1;fontSize=20;rotation=0;verticalAlign=top;spacingLeft=0;spacingTop=0;spacingRight=0;spacingBottom=0;dftsIP_type=ssn_slave_interface;;" connectable="0" vertex="1" parent="4ZF9yXko_bx4VQUTtySf-1">
+          <mxGeometry x="2887" y="530" width="520" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-37" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=clock_in;dftsIP_pin_direction=input;dftsIP_pin_location=west;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;points=[[0,0.5,0,0,0]];" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-36">
+          <mxGeometry y="0.25" width="26" height="8" relative="1" as="geometry">
+            <mxPoint x="-26" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-38" value="U0_ssn_to_bus_clock" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;align=left;verticalAlign=middle;;rotation=0" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-37">
+          <mxGeometry x="1" y="0.5" relative="1" as="geometry">
+            <mxPoint x="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-39" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=data_in;dftsIP_pin_direction=input;dftsIP_pin_location=west;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;points=[[0,0.5,0,0,0]];" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-36">
+          <mxGeometry y="0.5" width="26" height="8" relative="1" as="geometry">
+            <mxPoint x="-26" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-40" value="U0_ssn_to_bus_data_in[3:0]" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;align=left;verticalAlign=middle;;rotation=0" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-39">
+          <mxGeometry x="1" y="0.5" relative="1" as="geometry">
+            <mxPoint x="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-41" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=data_out;dftsIP_pin_direction=output;dftsIP_pin_location=west;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;points=[[0,0.5,0,0,0]];" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-36">
+          <mxGeometry y="0.75" width="26" height="8" relative="1" as="geometry">
+            <mxPoint x="-26" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-42" value="U0_ssn_from_bus_data_out[3:0]" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;align=left;verticalAlign=middle;;rotation=0" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-41">
+          <mxGeometry x="1" y="0.5" relative="1" as="geometry">
+            <mxPoint x="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-43" value="ssn_slave_inst_1" style="dftsIP_instanceLabel=1;shape=label;html=1;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=14;resizable=0;rotatable=0;connectable=0;movable=0;rotation=0;" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-36">
+          <mxGeometry y="1" width="520" height="24" relative="1" as="geometry">
+            <mxPoint y="6" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-44" value="SSN&#xa;Pipeline" style="dftsIP_chipBody=1;shape=rectangle;html=1;whiteSpace=wrap;connectable=0;rounded=8;strokeWidth=1;fontSize=20;rotation=0;verticalAlign=top;spacingLeft=0;spacingTop=0;spacingRight=0;spacingBottom=0;dftsIP_type=ssn_pipeline;;" connectable="0" vertex="1" parent="4ZF9yXko_bx4VQUTtySf-1">
+          <mxGeometry x="2947" y="750" width="350" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-45" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=data_in;dftsIP_pin_direction=input;dftsIP_pin_location=west;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;points=[[0,0.5,0,0,0]];" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-44">
+          <mxGeometry y="0.3333333333333333" width="26" height="8" relative="1" as="geometry">
+            <mxPoint x="-26" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-46" value="bus_data_in" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;align=left;verticalAlign=middle;;rotation=0" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-45">
+          <mxGeometry x="1" y="0.5" relative="1" as="geometry">
+            <mxPoint x="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-47" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=clock_in;dftsIP_pin_direction=input;dftsIP_pin_location=west;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;points=[[0,0.5,0,0,0]];" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-44">
+          <mxGeometry y="0.6666666666666666" width="26" height="8" relative="1" as="geometry">
+            <mxPoint x="-26" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-48" value="bus_clock_in" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;align=left;verticalAlign=middle;;rotation=0" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-47">
+          <mxGeometry x="1" y="0.5" relative="1" as="geometry">
+            <mxPoint x="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-49" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=data_out;dftsIP_pin_direction=output;dftsIP_pin_location=east;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;points=[[1,0.5,0,0,0]];" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-44">
+          <mxGeometry x="1" y="0.5" width="26" height="8" relative="1" as="geometry">
+            <mxPoint y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-50" value="bus_data_out" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;align=right;verticalAlign=middle;;rotation=0" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-49">
+          <mxGeometry y="0.5" relative="1" as="geometry">
+            <mxPoint x="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-51" value="ssn_pipeline_inst_1" style="dftsIP_instanceLabel=1;shape=label;html=1;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=14;resizable=0;rotatable=0;connectable=0;movable=0;rotation=0;" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-44">
+          <mxGeometry y="1" width="350" height="24" relative="1" as="geometry">
+            <mxPoint y="6" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-52" value="SSN&#xa;Pipeline" style="dftsIP_chipBody=1;shape=rectangle;html=1;whiteSpace=wrap;connectable=0;rounded=8;strokeWidth=1;fontSize=20;rotation=0;verticalAlign=top;spacingLeft=0;spacingTop=0;spacingRight=0;spacingBottom=0;dftsIP_type=ssn_pipeline;;" connectable="0" vertex="1" parent="4ZF9yXko_bx4VQUTtySf-1">
+          <mxGeometry x="2387" y="760" width="350" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-53" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=data_in;dftsIP_pin_direction=input;dftsIP_pin_location=west;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;points=[[0,0.5,0,0,0]];" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-52">
+          <mxGeometry y="0.3333333333333333" width="26" height="8" relative="1" as="geometry">
+            <mxPoint x="-26" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-54" value="bus_data_in" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;align=left;verticalAlign=middle;;rotation=0" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-53">
+          <mxGeometry x="1" y="0.5" relative="1" as="geometry">
+            <mxPoint x="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-55" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=clock_in;dftsIP_pin_direction=input;dftsIP_pin_location=west;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;points=[[0,0.5,0,0,0]];" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-52">
+          <mxGeometry y="0.6666666666666666" width="26" height="8" relative="1" as="geometry">
+            <mxPoint x="-26" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-56" value="bus_clock_in" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;align=left;verticalAlign=middle;;rotation=0" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-55">
+          <mxGeometry x="1" y="0.5" relative="1" as="geometry">
+            <mxPoint x="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-57" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=data_out;dftsIP_pin_direction=output;dftsIP_pin_location=east;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;points=[[1,0.5,0,0,0]];" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-52">
+          <mxGeometry x="1" y="0.5" width="26" height="8" relative="1" as="geometry">
+            <mxPoint y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-58" value="bus_data_out" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;align=right;verticalAlign=middle;;rotation=0" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-57">
+          <mxGeometry y="0.5" relative="1" as="geometry">
+            <mxPoint x="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-59" value="ssn_pipeline_inst_2" style="dftsIP_instanceLabel=1;shape=label;html=1;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=14;resizable=0;rotatable=0;connectable=0;movable=0;rotation=0;" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-52">
+          <mxGeometry y="1" width="350" height="24" relative="1" as="geometry">
+            <mxPoint y="6" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-60" value="SSN&#xa;Pipeline" style="dftsIP_chipBody=1;shape=rectangle;html=1;whiteSpace=wrap;connectable=0;rounded=8;strokeWidth=1;fontSize=20;rotation=0;verticalAlign=top;spacingLeft=0;spacingTop=0;spacingRight=0;spacingBottom=0;dftsIP_type=ssn_pipeline;;" connectable="0" vertex="1" parent="4ZF9yXko_bx4VQUTtySf-1">
+          <mxGeometry x="1867" y="740" width="350" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-61" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=data_in;dftsIP_pin_direction=input;dftsIP_pin_location=west;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;points=[[0,0.5,0,0,0]];" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-60">
+          <mxGeometry y="0.3333333333333333" width="26" height="8" relative="1" as="geometry">
+            <mxPoint x="-26" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-62" value="bus_data_in" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;align=left;verticalAlign=middle;;rotation=0" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-61">
+          <mxGeometry x="1" y="0.5" relative="1" as="geometry">
+            <mxPoint x="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-63" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=clock_in;dftsIP_pin_direction=input;dftsIP_pin_location=west;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;points=[[0,0.5,0,0,0]];" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-60">
+          <mxGeometry y="0.6666666666666666" width="26" height="8" relative="1" as="geometry">
+            <mxPoint x="-26" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-64" value="bus_clock_in" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;align=left;verticalAlign=middle;;rotation=0" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-63">
+          <mxGeometry x="1" y="0.5" relative="1" as="geometry">
+            <mxPoint x="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-65" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=data_out;dftsIP_pin_direction=output;dftsIP_pin_location=east;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;points=[[1,0.5,0,0,0]];" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-60">
+          <mxGeometry x="1" y="0.5" width="26" height="8" relative="1" as="geometry">
+            <mxPoint y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-66" value="bus_data_out" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;align=right;verticalAlign=middle;;rotation=0" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-65">
+          <mxGeometry y="0.5" relative="1" as="geometry">
+            <mxPoint x="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-67" value="ssn_pipeline_inst_3" style="dftsIP_instanceLabel=1;shape=label;html=1;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=14;resizable=0;rotatable=0;connectable=0;movable=0;rotation=0;" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-60">
+          <mxGeometry y="1" width="350" height="24" relative="1" as="geometry">
+            <mxPoint y="6" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-68" value="SSN&#xa;Pipeline" style="dftsIP_chipBody=1;shape=rectangle;html=1;whiteSpace=wrap;connectable=0;rounded=8;strokeWidth=1;fontSize=20;rotation=0;verticalAlign=top;spacingLeft=0;spacingTop=0;spacingRight=0;spacingBottom=0;dftsIP_type=ssn_pipeline;;" connectable="0" vertex="1" parent="4ZF9yXko_bx4VQUTtySf-1">
+          <mxGeometry x="1197" y="740" width="350" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-69" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=data_in;dftsIP_pin_direction=input;dftsIP_pin_location=west;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;points=[[0,0.5,0,0,0]];" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-68">
+          <mxGeometry y="0.3333333333333333" width="26" height="8" relative="1" as="geometry">
+            <mxPoint x="-26" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-70" value="bus_data_in" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;align=left;verticalAlign=middle;;rotation=0" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-69">
+          <mxGeometry x="1" y="0.5" relative="1" as="geometry">
+            <mxPoint x="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-71" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=clock_in;dftsIP_pin_direction=input;dftsIP_pin_location=west;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;points=[[0,0.5,0,0,0]];" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-68">
+          <mxGeometry y="0.6666666666666666" width="26" height="8" relative="1" as="geometry">
+            <mxPoint x="-26" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-72" value="bus_clock_in" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;align=left;verticalAlign=middle;;rotation=0" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-71">
+          <mxGeometry x="1" y="0.5" relative="1" as="geometry">
+            <mxPoint x="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-73" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=data_out;dftsIP_pin_direction=output;dftsIP_pin_location=east;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;points=[[1,0.5,0,0,0]];" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-68">
+          <mxGeometry x="1" y="0.5" width="26" height="8" relative="1" as="geometry">
+            <mxPoint y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-74" value="bus_data_out" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;align=right;verticalAlign=middle;;rotation=0" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-73">
+          <mxGeometry y="0.5" relative="1" as="geometry">
+            <mxPoint x="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-75" value="ssn_pipeline_inst_4" style="dftsIP_instanceLabel=1;shape=label;html=1;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=14;resizable=0;rotatable=0;connectable=0;movable=0;rotation=0;" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-68">
+          <mxGeometry y="1" width="350" height="24" relative="1" as="geometry">
+            <mxPoint y="6" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-76" value="SSN_SLAVE" style="dftsIP_chipBody=1;shape=rectangle;html=1;whiteSpace=wrap;connectable=0;rounded=0;strokeWidth=1;fontSize=20;rotation=0;verticalAlign=top;spacingLeft=0;spacingTop=0;spacingRight=0;spacingBottom=0;dftsIP_type=ssn_slave_interface;;" connectable="0" vertex="1" parent="4ZF9yXko_bx4VQUTtySf-1">
+          <mxGeometry x="1647" y="520" width="520" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-77" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=clock_in;dftsIP_pin_direction=input;dftsIP_pin_location=west;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;points=[[0,0.5,0,0,0]];" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-76">
+          <mxGeometry y="0.25" width="26" height="8" relative="1" as="geometry">
+            <mxPoint x="-26" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-78" value="U0_ssn_to_bus_clock" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;align=left;verticalAlign=middle;;rotation=0" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-77">
+          <mxGeometry x="1" y="0.5" relative="1" as="geometry">
+            <mxPoint x="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-79" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=data_in;dftsIP_pin_direction=input;dftsIP_pin_location=west;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;points=[[0,0.5,0,0,0]];" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-76">
+          <mxGeometry y="0.5" width="26" height="8" relative="1" as="geometry">
+            <mxPoint x="-26" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-80" value="U0_ssn_to_bus_data_in[3:0]" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;align=left;verticalAlign=middle;;rotation=0" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-79">
+          <mxGeometry x="1" y="0.5" relative="1" as="geometry">
+            <mxPoint x="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-81" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=data_out;dftsIP_pin_direction=output;dftsIP_pin_location=west;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;points=[[0,0.5,0,0,0]];" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-76">
+          <mxGeometry y="0.75" width="26" height="8" relative="1" as="geometry">
+            <mxPoint x="-26" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-82" value="U0_ssn_from_bus_data_out[3:0]" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;align=left;verticalAlign=middle;;rotation=0" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-81">
+          <mxGeometry x="1" y="0.5" relative="1" as="geometry">
+            <mxPoint x="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-83" value="ssn_slave_inst_2" style="dftsIP_instanceLabel=1;shape=label;html=1;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=14;resizable=0;rotatable=0;connectable=0;movable=0;rotation=0;" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-76">
+          <mxGeometry y="1" width="520" height="24" relative="1" as="geometry">
+            <mxPoint y="6" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-84" value="SSN_SLAVE" style="dftsIP_chipBody=1;shape=rectangle;html=1;whiteSpace=wrap;connectable=0;rounded=0;strokeWidth=1;fontSize=20;rotation=0;verticalAlign=top;spacingLeft=0;spacingTop=0;spacingRight=0;spacingBottom=0;dftsIP_type=ssn_slave_interface;;" connectable="0" vertex="1" parent="4ZF9yXko_bx4VQUTtySf-1">
+          <mxGeometry x="2297" y="1350" width="520" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-85" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=clock_in;dftsIP_pin_direction=input;dftsIP_pin_location=west;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;points=[[0,0.5,0,0,0]];" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-84">
+          <mxGeometry y="0.25" width="26" height="8" relative="1" as="geometry">
+            <mxPoint x="-26" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-86" value="U0_ssn_to_bus_clock" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;align=left;verticalAlign=middle;;rotation=0" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-85">
+          <mxGeometry x="1" y="0.5" relative="1" as="geometry">
+            <mxPoint x="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-87" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=data_in;dftsIP_pin_direction=input;dftsIP_pin_location=west;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;points=[[0,0.5,0,0,0]];" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-84">
+          <mxGeometry y="0.5" width="26" height="8" relative="1" as="geometry">
+            <mxPoint x="-26" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-88" value="U0_ssn_to_bus_data_in[3:0]" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;align=left;verticalAlign=middle;;rotation=0" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-87">
+          <mxGeometry x="1" y="0.5" relative="1" as="geometry">
+            <mxPoint x="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-89" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=data_out;dftsIP_pin_direction=output;dftsIP_pin_location=west;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;points=[[0,0.5,0,0,0]];" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-84">
+          <mxGeometry y="0.75" width="26" height="8" relative="1" as="geometry">
+            <mxPoint x="-26" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-90" value="U0_ssn_from_bus_data_out[3:0]" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;align=left;verticalAlign=middle;;rotation=0" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-89">
+          <mxGeometry x="1" y="0.5" relative="1" as="geometry">
+            <mxPoint x="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-91" value="ssn_slave_inst_3" style="dftsIP_instanceLabel=1;shape=label;html=1;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=14;resizable=0;rotatable=0;connectable=0;movable=0;rotation=0;" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-84">
+          <mxGeometry y="1" width="520" height="24" relative="1" as="geometry">
+            <mxPoint y="6" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-92" value="SSN_SLAVE" style="dftsIP_chipBody=1;shape=rectangle;html=1;whiteSpace=wrap;connectable=0;rounded=0;strokeWidth=1;fontSize=20;rotation=0;verticalAlign=top;spacingLeft=0;spacingTop=0;spacingRight=0;spacingBottom=0;dftsIP_type=ssn_slave_interface;;" connectable="0" vertex="1" parent="4ZF9yXko_bx4VQUTtySf-1">
+          <mxGeometry x="947" y="1400" width="520" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-93" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=clock_in;dftsIP_pin_direction=input;dftsIP_pin_location=west;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;points=[[0,0.5,0,0,0]];" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-92">
+          <mxGeometry y="0.25" width="26" height="8" relative="1" as="geometry">
+            <mxPoint x="-26" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-94" value="U0_ssn_to_bus_clock" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;align=left;verticalAlign=middle;;rotation=0" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-93">
+          <mxGeometry x="1" y="0.5" relative="1" as="geometry">
+            <mxPoint x="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-95" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=data_in;dftsIP_pin_direction=input;dftsIP_pin_location=west;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;points=[[0,0.5,0,0,0]];" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-92">
+          <mxGeometry y="0.5" width="26" height="8" relative="1" as="geometry">
+            <mxPoint x="-26" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-96" value="U0_ssn_to_bus_data_in[3:0]" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;align=left;verticalAlign=middle;;rotation=0" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-95">
+          <mxGeometry x="1" y="0.5" relative="1" as="geometry">
+            <mxPoint x="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-97" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=data_out;dftsIP_pin_direction=output;dftsIP_pin_location=west;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;points=[[0,0.5,0,0,0]];" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-92">
+          <mxGeometry y="0.75" width="26" height="8" relative="1" as="geometry">
+            <mxPoint x="-26" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-98" value="U0_ssn_from_bus_data_out[3:0]" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;align=left;verticalAlign=middle;;rotation=0" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-97">
+          <mxGeometry x="1" y="0.5" relative="1" as="geometry">
+            <mxPoint x="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-99" value="ssn_slave_inst_4" style="dftsIP_instanceLabel=1;shape=label;html=1;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=14;resizable=0;rotatable=0;connectable=0;movable=0;rotation=0;" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-92">
+          <mxGeometry y="1" width="520" height="24" relative="1" as="geometry">
+            <mxPoint y="6" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-100" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="4ZF9yXko_bx4VQUTtySf-1" source="xq7kKVv2x70j9UhpzVBB-5" target="xq7kKVv2x70j9UhpzVBB-171">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="5287" y="870" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-101" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" parent="4ZF9yXko_bx4VQUTtySf-1" source="xq7kKVv2x70j9UhpzVBB-169" target="xq7kKVv2x70j9UhpzVBB-103">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="5341" y="830" />
+              <mxPoint x="5257" y="830" />
+              <mxPoint x="5257" y="680" />
+              <mxPoint x="5907" y="680" />
+              <mxPoint x="5907" y="1540" />
+              <mxPoint x="4563" y="1540" />
+              <mxPoint x="4563" y="1538" />
+            </Array>
+            <mxPoint x="5277" y="840" as="sourcePoint" />
+            <mxPoint x="4817" y="1550" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-102" value="SSN&#xa;Receiver1xPipeline" style="dftsIP_chipBody=1;shape=rectangle;html=1;whiteSpace=wrap;connectable=0;rounded=8;strokeWidth=1;fontSize=20;rotation=0;verticalAlign=top;spacingLeft=0;spacingTop=0;spacingRight=0;spacingBottom=0;dftsIP_type=ssn_receiver1xpipeline;;" connectable="0" vertex="1" parent="4ZF9yXko_bx4VQUTtySf-1">
+          <mxGeometry x="4017" y="1511" width="450" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-103" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=data_in;dftsIP_pin_direction=input;dftsIP_pin_location=east;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;portDir=east;direction=east;points=[[1,0.5,0,0,0]];direction=east;" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-102">
+          <mxGeometry x="1" y="0.3333333333333333" width="26" height="8" relative="1" as="geometry">
+            <mxPoint y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-104" value="bus_data_in" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;;rotation=0;align=right;verticalAlign=middle;" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-103">
+          <mxGeometry y="0.5" relative="1" as="geometry">
+            <mxPoint x="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-105" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=clock_in;dftsIP_pin_direction=input;dftsIP_pin_location=east;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;portDir=east;direction=east;points=[[1,0.5,0,0,0]];direction=east;" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-102">
+          <mxGeometry x="1" y="0.6666666666666666" width="26" height="8" relative="1" as="geometry">
+            <mxPoint y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-106" value="bus_clock_in" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;;rotation=0;align=right;verticalAlign=middle;" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-105">
+          <mxGeometry y="0.5" relative="1" as="geometry">
+            <mxPoint x="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-107" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=data_out;dftsIP_pin_direction=output;dftsIP_pin_location=west;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;portDir=west;direction=east;points=[[0,0.5,0,0,0]];direction=east;" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-102">
+          <mxGeometry y="0.5" width="26" height="8" relative="1" as="geometry">
+            <mxPoint x="-26" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-108" value="bus_data_out" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;;rotation=0;align=left;verticalAlign=middle;" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-107">
+          <mxGeometry x="1" y="0.5" relative="1" as="geometry">
+            <mxPoint x="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-109" value="ssn_receiver1xpipeline_inst_1" style="dftsIP_instanceLabel=1;shape=label;html=1;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=14;resizable=0;rotatable=0;connectable=0;movable=0;rotation=0;" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-102">
+          <mxGeometry y="1" width="450" height="24" relative="1" as="geometry">
+            <mxPoint y="6" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-110" value="SSN&#xa;Pipeline" style="dftsIP_chipBody=1;shape=rectangle;html=1;whiteSpace=wrap;connectable=0;rounded=8;strokeWidth=1;fontSize=20;rotation=0;verticalAlign=top;spacingLeft=0;spacingTop=0;spacingRight=0;spacingBottom=0;dftsIP_type=ssn_pipeline;;" connectable="0" vertex="1" parent="4ZF9yXko_bx4VQUTtySf-1">
+          <mxGeometry x="3457" y="1520" width="350" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-111" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=data_in;dftsIP_pin_direction=input;dftsIP_pin_location=east;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;portDir=east;direction=east;points=[[1,0.5,0,0,0]];direction=east;" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-110">
+          <mxGeometry x="1" y="0.3333333333333333" width="26" height="8" relative="1" as="geometry">
+            <mxPoint y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-112" value="bus_data_in" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;;rotation=0;align=right;verticalAlign=middle;" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-111">
+          <mxGeometry y="0.5" relative="1" as="geometry">
+            <mxPoint x="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-113" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=clock_in;dftsIP_pin_direction=input;dftsIP_pin_location=east;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;portDir=east;direction=east;points=[[1,0.5,0,0,0]];direction=east;" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-110">
+          <mxGeometry x="1" y="0.6666666666666666" width="26" height="8" relative="1" as="geometry">
+            <mxPoint y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-114" value="bus_clock_in" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;;rotation=0;align=right;verticalAlign=middle;" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-113">
+          <mxGeometry y="0.5" relative="1" as="geometry">
+            <mxPoint x="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-115" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=data_out;dftsIP_pin_direction=output;dftsIP_pin_location=west;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;portDir=west;direction=east;points=[[0,0.5,0,0,0]];direction=east;" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-110">
+          <mxGeometry y="0.5" width="26" height="8" relative="1" as="geometry">
+            <mxPoint x="-26" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-116" value="bus_data_out" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;;rotation=0;align=left;verticalAlign=middle;" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-115">
+          <mxGeometry x="1" y="0.5" relative="1" as="geometry">
+            <mxPoint x="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-117" value="ssn_pipeline_inst_5" style="dftsIP_instanceLabel=1;shape=label;html=1;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=14;resizable=0;rotatable=0;connectable=0;movable=0;rotation=0;" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-110">
+          <mxGeometry y="1" width="350" height="24" relative="1" as="geometry">
+            <mxPoint y="6" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-118" value="SSN&#xa;Pipeline" style="dftsIP_chipBody=1;shape=rectangle;html=1;whiteSpace=wrap;connectable=0;rounded=8;strokeWidth=1;fontSize=20;rotation=0;verticalAlign=top;spacingLeft=0;spacingTop=0;spacingRight=0;spacingBottom=0;dftsIP_type=ssn_pipeline;;" connectable="0" vertex="1" parent="4ZF9yXko_bx4VQUTtySf-1">
+          <mxGeometry x="2737" y="1630" width="350" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-119" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=data_in;dftsIP_pin_direction=input;dftsIP_pin_location=east;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;portDir=east;direction=east;points=[[1,0.5,0,0,0]];direction=east;" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-118">
+          <mxGeometry x="1" y="0.3333333333333333" width="26" height="8" relative="1" as="geometry">
+            <mxPoint y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-120" value="bus_data_in" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;;rotation=0;align=right;verticalAlign=middle;" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-119">
+          <mxGeometry y="0.5" relative="1" as="geometry">
+            <mxPoint x="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-121" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=clock_in;dftsIP_pin_direction=input;dftsIP_pin_location=east;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;portDir=east;direction=east;points=[[1,0.5,0,0,0]];direction=east;" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-118">
+          <mxGeometry x="1" y="0.6666666666666666" width="26" height="8" relative="1" as="geometry">
+            <mxPoint y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-122" value="bus_clock_in" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;;rotation=0;align=right;verticalAlign=middle;" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-121">
+          <mxGeometry y="0.5" relative="1" as="geometry">
+            <mxPoint x="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-123" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=data_out;dftsIP_pin_direction=output;dftsIP_pin_location=west;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;portDir=west;direction=east;points=[[0,0.5,0,0,0]];direction=east;" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-118">
+          <mxGeometry y="0.5" width="26" height="8" relative="1" as="geometry">
+            <mxPoint x="-26" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-124" value="bus_data_out" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;;rotation=0;align=left;verticalAlign=middle;" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-123">
+          <mxGeometry x="1" y="0.5" relative="1" as="geometry">
+            <mxPoint x="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-125" value="ssn_pipeline_inst_6" style="dftsIP_instanceLabel=1;shape=label;html=1;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=14;resizable=0;rotatable=0;connectable=0;movable=0;rotation=0;" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-118">
+          <mxGeometry y="1" width="350" height="24" relative="1" as="geometry">
+            <mxPoint y="6" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-126" value="SSN&#xa;Pipeline" style="dftsIP_chipBody=1;shape=rectangle;html=1;whiteSpace=wrap;connectable=0;rounded=8;strokeWidth=1;fontSize=20;rotation=0;verticalAlign=top;spacingLeft=0;spacingTop=0;spacingRight=0;spacingBottom=0;dftsIP_type=ssn_pipeline;;" connectable="0" vertex="1" parent="4ZF9yXko_bx4VQUTtySf-1">
+          <mxGeometry x="1717" y="1600" width="350" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-127" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=data_in;dftsIP_pin_direction=input;dftsIP_pin_location=east;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;portDir=east;direction=east;points=[[1,0.5,0,0,0]];direction=east;" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-126">
+          <mxGeometry x="1" y="0.3333333333333333" width="26" height="8" relative="1" as="geometry">
+            <mxPoint y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-128" value="bus_data_in" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;;rotation=0;align=right;verticalAlign=middle;" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-127">
+          <mxGeometry y="0.5" relative="1" as="geometry">
+            <mxPoint x="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-129" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=clock_in;dftsIP_pin_direction=input;dftsIP_pin_location=east;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;portDir=east;direction=east;points=[[1,0.5,0,0,0]];direction=east;" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-126">
+          <mxGeometry x="1" y="0.6666666666666666" width="26" height="8" relative="1" as="geometry">
+            <mxPoint y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-130" value="bus_clock_in" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;;rotation=0;align=right;verticalAlign=middle;" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-129">
+          <mxGeometry y="0.5" relative="1" as="geometry">
+            <mxPoint x="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-131" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=data_out;dftsIP_pin_direction=output;dftsIP_pin_location=west;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;portDir=west;direction=east;points=[[0,0.5,0,0,0]];direction=east;" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-126">
+          <mxGeometry y="0.5" width="26" height="8" relative="1" as="geometry">
+            <mxPoint x="-26" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-132" value="bus_data_out" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;;rotation=0;align=left;verticalAlign=middle;" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-131">
+          <mxGeometry x="1" y="0.5" relative="1" as="geometry">
+            <mxPoint x="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-133" value="ssn_pipeline_inst_7" style="dftsIP_instanceLabel=1;shape=label;html=1;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=14;resizable=0;rotatable=0;connectable=0;movable=0;rotation=0;" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-126">
+          <mxGeometry y="1" width="350" height="24" relative="1" as="geometry">
+            <mxPoint y="6" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-134" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="4ZF9yXko_bx4VQUTtySf-1" source="xq7kKVv2x70j9UhpzVBB-107" target="xq7kKVv2x70j9UhpzVBB-111">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-135" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="4ZF9yXko_bx4VQUTtySf-1" source="xq7kKVv2x70j9UhpzVBB-115" target="xq7kKVv2x70j9UhpzVBB-119">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-136" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="4ZF9yXko_bx4VQUTtySf-1" source="xq7kKVv2x70j9UhpzVBB-123" target="xq7kKVv2x70j9UhpzVBB-87">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-137" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="4ZF9yXko_bx4VQUTtySf-1" source="xq7kKVv2x70j9UhpzVBB-89" target="xq7kKVv2x70j9UhpzVBB-127">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-138" value="SSN&#xa;Pipeline" style="dftsIP_chipBody=1;shape=rectangle;html=1;whiteSpace=wrap;connectable=0;rounded=8;strokeWidth=1;fontSize=20;rotation=0;verticalAlign=top;spacingLeft=0;spacingTop=0;spacingRight=0;spacingBottom=0;dftsIP_type=ssn_pipeline;;" connectable="0" vertex="1" parent="4ZF9yXko_bx4VQUTtySf-1">
+          <mxGeometry x="1087" y="1630" width="350" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-139" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=data_in;dftsIP_pin_direction=input;dftsIP_pin_location=east;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;portDir=east;direction=east;points=[[1,0.5,0,0,0]];direction=east;" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-138">
+          <mxGeometry x="1" y="0.3333333333333333" width="26" height="8" relative="1" as="geometry">
+            <mxPoint y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-140" value="bus_data_in" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;;rotation=0;align=right;verticalAlign=middle;" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-139">
+          <mxGeometry y="0.5" relative="1" as="geometry">
+            <mxPoint x="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-141" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=clock_in;dftsIP_pin_direction=input;dftsIP_pin_location=east;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;portDir=east;direction=east;points=[[1,0.5,0,0,0]];direction=east;" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-138">
+          <mxGeometry x="1" y="0.6666666666666666" width="26" height="8" relative="1" as="geometry">
+            <mxPoint y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-142" value="bus_clock_in" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;;rotation=0;align=right;verticalAlign=middle;" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-141">
+          <mxGeometry y="0.5" relative="1" as="geometry">
+            <mxPoint x="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-143" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=data_out;dftsIP_pin_direction=output;dftsIP_pin_location=west;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;portDir=west;direction=east;points=[[0,0.5,0,0,0]];direction=east;" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-138">
+          <mxGeometry y="0.5" width="26" height="8" relative="1" as="geometry">
+            <mxPoint x="-26" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-144" value="bus_data_out" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;;rotation=0;align=left;verticalAlign=middle;" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-143">
+          <mxGeometry x="1" y="0.5" relative="1" as="geometry">
+            <mxPoint x="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-145" value="ssn_pipeline_inst_8" style="dftsIP_instanceLabel=1;shape=label;html=1;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=14;resizable=0;rotatable=0;connectable=0;movable=0;rotation=0;" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-138">
+          <mxGeometry y="1" width="350" height="24" relative="1" as="geometry">
+            <mxPoint y="6" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-146" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="4ZF9yXko_bx4VQUTtySf-1" source="xq7kKVv2x70j9UhpzVBB-131" target="xq7kKVv2x70j9UhpzVBB-139">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-147" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="4ZF9yXko_bx4VQUTtySf-1" source="xq7kKVv2x70j9UhpzVBB-143" target="xq7kKVv2x70j9UhpzVBB-95">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-148" value="SSN&#xa;Pipeline" style="dftsIP_chipBody=1;shape=rectangle;html=1;whiteSpace=wrap;connectable=0;rounded=8;strokeWidth=1;fontSize=20;rotation=0;verticalAlign=top;spacingLeft=0;spacingTop=0;spacingRight=0;spacingBottom=0;dftsIP_type=ssn_pipeline;;" connectable="0" vertex="1" parent="4ZF9yXko_bx4VQUTtySf-1">
+          <mxGeometry x="480" y="1650" width="350" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-149" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=data_in;dftsIP_pin_direction=input;dftsIP_pin_location=east;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;portDir=east;direction=east;points=[[1,0.5,0,0,0]];direction=east;" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-148">
+          <mxGeometry x="1" y="0.3333333333333333" width="26" height="8" relative="1" as="geometry">
+            <mxPoint y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-150" value="bus_data_in" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;;rotation=0;align=right;verticalAlign=middle;" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-149">
+          <mxGeometry y="0.5" relative="1" as="geometry">
+            <mxPoint x="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-151" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=clock_in;dftsIP_pin_direction=input;dftsIP_pin_location=east;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;portDir=east;direction=east;points=[[1,0.5,0,0,0]];direction=east;" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-148">
+          <mxGeometry x="1" y="0.6666666666666666" width="26" height="8" relative="1" as="geometry">
+            <mxPoint y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-152" value="bus_clock_in" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;;rotation=0;align=right;verticalAlign=middle;" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-151">
+          <mxGeometry y="0.5" relative="1" as="geometry">
+            <mxPoint x="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-153" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=data_out;dftsIP_pin_direction=output;dftsIP_pin_location=west;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;portDir=west;direction=east;points=[[0,0.5,0,0,0]];direction=east;" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-148">
+          <mxGeometry y="0.5" width="26" height="8" relative="1" as="geometry">
+            <mxPoint x="-26" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-154" value="bus_data_out" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;;rotation=0;align=left;verticalAlign=middle;" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-153">
+          <mxGeometry x="1" y="0.5" relative="1" as="geometry">
+            <mxPoint x="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-155" value="ssn_pipeline_inst_9" style="dftsIP_instanceLabel=1;shape=label;html=1;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=14;resizable=0;rotatable=0;connectable=0;movable=0;rotation=0;" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-148">
+          <mxGeometry y="1" width="350" height="24" relative="1" as="geometry">
+            <mxPoint y="6" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-156" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="4ZF9yXko_bx4VQUTtySf-1" source="xq7kKVv2x70j9UhpzVBB-97" target="xq7kKVv2x70j9UhpzVBB-149">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-157" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="4ZF9yXko_bx4VQUTtySf-1" source="xq7kKVv2x70j9UhpzVBB-153" target="xq7kKVv2x70j9UhpzVBB-69">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-158" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="4ZF9yXko_bx4VQUTtySf-1" source="xq7kKVv2x70j9UhpzVBB-73" target="xq7kKVv2x70j9UhpzVBB-79">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-159" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="4ZF9yXko_bx4VQUTtySf-1" source="xq7kKVv2x70j9UhpzVBB-81" target="xq7kKVv2x70j9UhpzVBB-61">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-160" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="4ZF9yXko_bx4VQUTtySf-1" source="xq7kKVv2x70j9UhpzVBB-65" target="xq7kKVv2x70j9UhpzVBB-53">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-161" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="4ZF9yXko_bx4VQUTtySf-1" source="xq7kKVv2x70j9UhpzVBB-57" target="xq7kKVv2x70j9UhpzVBB-39">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-162" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="4ZF9yXko_bx4VQUTtySf-1" source="xq7kKVv2x70j9UhpzVBB-41" target="xq7kKVv2x70j9UhpzVBB-45">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-163" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="4ZF9yXko_bx4VQUTtySf-1" source="xq7kKVv2x70j9UhpzVBB-49" target="xq7kKVv2x70j9UhpzVBB-27">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-164" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="4ZF9yXko_bx4VQUTtySf-1" source="xq7kKVv2x70j9UhpzVBB-33" target="xq7kKVv2x70j9UhpzVBB-9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-165" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="4ZF9yXko_bx4VQUTtySf-1" source="xq7kKVv2x70j9UhpzVBB-21" target="xq7kKVv2x70j9UhpzVBB-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-166" value="SSN_HOST" style="dftsIP_chipBody=1;shape=rectangle;html=1;whiteSpace=wrap;connectable=0;rounded=0;strokeWidth=1;fontSize=20;rotation=0;verticalAlign=top;spacingLeft=0;spacingTop=0;spacingRight=0;spacingBottom=0;dftsIP_type=ssn_host_interface;;" connectable="0" vertex="1" parent="4ZF9yXko_bx4VQUTtySf-1">
+          <mxGeometry x="5367" y="764" width="460" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-167" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=clock_in;dftsIP_pin_direction=input;dftsIP_pin_location=west;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;points=[[0,0.5,0,0,0]];" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-166">
+          <mxGeometry y="0.25" width="26" height="8" relative="1" as="geometry">
+            <mxPoint x="-26" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-168" value="ssn_bus_clock" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;align=left;verticalAlign=middle;;rotation=0" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-167">
+          <mxGeometry x="1" y="0.5" relative="1" as="geometry">
+            <mxPoint x="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-169" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=data_in;dftsIP_pin_direction=ouput;dftsIP_pin_location=west;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;points=[[0,0.5,0,0,0]];" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-166">
+          <mxGeometry y="0.5" width="26" height="8" relative="1" as="geometry">
+            <mxPoint x="-26" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-170" value="ssn_bus_data_in[15:0]" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;align=left;verticalAlign=middle;;rotation=0" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-169">
+          <mxGeometry x="1" y="0.5" relative="1" as="geometry">
+            <mxPoint x="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-171" value="" style="shape=line;strokeWidth=1;fillColor=none;html=1;noLabel=1;resizable=0;rotatable=0;dftsIP_pin=1;dftsIP_pinType=data_out;dftsIP_pin_direction=input;dftsIP_pin_location=west;dftsIP_pinKey=;;outlineConnect=0;perimeter=none;connectable=1;points=[[0,0.5,0,0,0]];" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-166">
+          <mxGeometry y="0.75" width="26" height="8" relative="1" as="geometry">
+            <mxPoint x="-26" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-172" value="ssn_bus_data_out[15:0]" style="shape=label;dftsIP_pin_label=1;whiteSpace=wrap;html=1;connectable=0;pointerEvents=0;resizable=0;rotatable=0;fontSize=16;align=left;verticalAlign=middle;;rotation=0" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-171">
+          <mxGeometry x="1" y="0.5" relative="1" as="geometry">
+            <mxPoint x="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-173" value="ssn_host_inst_1" style="dftsIP_instanceLabel=1;shape=label;html=1;whiteSpace=nowrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=14;resizable=0;rotatable=0;connectable=0;movable=0;rotation=0;" connectable="0" vertex="1" parent="xq7kKVv2x70j9UhpzVBB-166">
+          <mxGeometry y="1" width="460" height="24" relative="1" as="geometry">
+            <mxPoint y="6" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xq7kKVv2x70j9UhpzVBB-174" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="4ZF9yXko_bx4VQUTtySf-1" source="xq7kKVv2x70j9UhpzVBB-107" target="xq7kKVv2x70j9UhpzVBB-29">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="3991" y="1370" />
+              <mxPoint x="3387" y="1370" />
+              <mxPoint x="3387" y="790" />
+            </Array>
+            <mxPoint x="3957" y="1360" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

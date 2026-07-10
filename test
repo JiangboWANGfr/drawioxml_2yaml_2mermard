@@ -1,0 +1,584 @@
+{
+    "ips": {
+        "K3IQSitKXZnbn_shM9KK-16": {
+            "type": "smux",
+            "title": "",
+            "instance": "",
+            "ports": [],
+            "raw": {
+                "label": "",
+                "type": "smux",
+                "id": "K3IQSitKXZnbn_shM9KK-16"
+            }
+        },
+        "K3IQSitKXZnbn_shM9KK-21": {
+            "type": "sh",
+            "title": "SCANHOST",
+            "instance": "",
+            "ports": [],
+            "raw": {
+                "label": "SCANHOST",
+                "type": "sh",
+                "id": "K3IQSitKXZnbn_shM9KK-21"
+            }
+        },
+        "K3IQSitKXZnbn_shM9KK-46": {
+            "type": "rppl",
+            "title": "",
+            "instance": "",
+            "ports": [],
+            "raw": {
+                "label": "",
+                "type": "rppl",
+                "id": "K3IQSitKXZnbn_shM9KK-46"
+            }
+        },
+        "K3IQSitKXZnbn_shM9KK-50": {
+            "type": "op",
+            "title": "",
+            "instance": "",
+            "ports": [],
+            "raw": {
+                "label": "",
+                "type": "op",
+                "id": "K3IQSitKXZnbn_shM9KK-50"
+            }
+        },
+        "K3IQSitKXZnbn_shM9KK-69": {
+            "type": "ssn_bus_data_out",
+            "title": "SSN_BUS_DATA_OUT1[31:0]",
+            "instance": "",
+            "ports": [],
+            "raw": {
+                "label": "<span style=\"font-size: 21px;\">SSN_BUS_DATA_OUT1[31:0]</span>",
+                "clock": "ssn_bus_clock_out1",
+                "type": "ssn_bus_data_out",
+                "id": "K3IQSitKXZnbn_shM9KK-69"
+            }
+        },
+        "K3IQSitKXZnbn_shM9KK-70": {
+            "type": "ssn_bus_data_in",
+            "title": "SSN_BUS_DATA_IN1[31:0]",
+            "instance": "",
+            "ports": [],
+            "raw": {
+                "label": "<span style=\"font-size: 21px;\">SSN_BUS_DATA_IN1[31:0]</span>",
+                "type": "ssn_bus_data_in",
+                "id": "K3IQSitKXZnbn_shM9KK-70"
+            }
+        },
+        "K3IQSitKXZnbn_shM9KK-71": {
+            "type": "EDT",
+            "title": "INT_EDT",
+            "instance": "",
+            "ports": [],
+            "raw": {
+                "label": "INT_EDT",
+                "type": "EDT",
+                "id": "K3IQSitKXZnbn_shM9KK-71"
+            }
+        },
+        "K3IQSitKXZnbn_shM9KK-76": {
+            "type": "EDT",
+            "title": "EXT_EDT",
+            "instance": "",
+            "ports": [],
+            "raw": {
+                "label": "EXT_EDT",
+                "type": "EDT",
+                "id": "K3IQSitKXZnbn_shM9KK-76"
+            }
+        },
+        "K3IQSitKXZnbn_shM9KK-90": {
+            "type": "sub_core",
+            "title": "slice_top7",
+            "instance": "",
+            "ports": [],
+            "raw": {
+                "label": "slice_top7",
+                "type": "sub_core",
+                "id": "K3IQSitKXZnbn_shM9KK-90"
+            }
+        },
+        "K3IQSitKXZnbn_shM9KK-100": {
+            "type": "pp",
+            "title": "pipeline(to_slice_top7)",
+            "instance": "",
+            "ports": [],
+            "raw": {
+                "label": "<span style=\"font-size: 19px;\">pipeline(to_</span><font style=\"font-size: 19px;\">slice_top7</font><span style=\"font-size: 19px;\">)</span>",
+                "type": "pp",
+                "id": "K3IQSitKXZnbn_shM9KK-100"
+            }
+        },
+        "K3IQSitKXZnbn_shM9KK-104": {
+            "type": "sub_core",
+            "title": "slice_top6",
+            "instance": "",
+            "ports": [],
+            "raw": {
+                "label": "slice_top6",
+                "type": "sub_core",
+                "id": "K3IQSitKXZnbn_shM9KK-104"
+            }
+        },
+        "K3IQSitKXZnbn_shM9KK-105": {
+            "type": "sub_core",
+            "title": "slice_top5",
+            "instance": "",
+            "ports": [],
+            "raw": {
+                "label": "slice_top5",
+                "type": "sub_core",
+                "id": "K3IQSitKXZnbn_shM9KK-105"
+            }
+        },
+        "K3IQSitKXZnbn_shM9KK-106": {
+            "type": "sub_core",
+            "title": "slice_top4",
+            "instance": "",
+            "ports": [],
+            "raw": {
+                "label": "slice_top4",
+                "type": "sub_core",
+                "id": "K3IQSitKXZnbn_shM9KK-106"
+            }
+        },
+        "K3IQSitKXZnbn_shM9KK-109": {
+            "type": "sub_core",
+            "title": "slice_top0",
+            "instance": "",
+            "ports": [],
+            "raw": {
+                "label": "slice_top0",
+                "type": "sub_core",
+                "id": "K3IQSitKXZnbn_shM9KK-109"
+            }
+        },
+        "K3IQSitKXZnbn_shM9KK-110": {
+            "type": "sub_core",
+            "title": "slice_top1",
+            "instance": "",
+            "ports": [],
+            "raw": {
+                "label": "slice_top1",
+                "type": "sub_core",
+                "id": "K3IQSitKXZnbn_shM9KK-110"
+            }
+        },
+        "K3IQSitKXZnbn_shM9KK-111": {
+            "type": "sub_core",
+            "title": "slice_top2",
+            "instance": "",
+            "ports": [],
+            "raw": {
+                "label": "slice_top2",
+                "type": "sub_core",
+                "id": "K3IQSitKXZnbn_shM9KK-111"
+            }
+        },
+        "K3IQSitKXZnbn_shM9KK-112": {
+            "type": "sub_core",
+            "title": "slice_top3",
+            "instance": "",
+            "ports": [],
+            "raw": {
+                "label": "slice_top3",
+                "type": "sub_core",
+                "id": "K3IQSitKXZnbn_shM9KK-112"
+            }
+        },
+        "K3IQSitKXZnbn_shM9KK-115": {
+            "type": "pp",
+            "title": "pipeline(from_slice_top7)",
+            "instance": "",
+            "ports": [],
+            "raw": {
+                "label": "<span style=\"font-size: 19px;\">pipeline(from_</span><font style=\"font-size: 19px;\">slice_top7</font><span style=\"font-size: 19px;\">)</span>",
+                "type": "pp",
+                "id": "K3IQSitKXZnbn_shM9KK-115"
+            }
+        },
+        "K3IQSitKXZnbn_shM9KK-118": {
+            "type": "pp",
+            "title": "pipeline(to_slice_top6)",
+            "instance": "",
+            "ports": [],
+            "raw": {
+                "label": "<span style=\"font-size: 19px;\">pipeline(to_</span><font style=\"font-size: 19px;\">slice_top6</font><span style=\"font-size: 19px;\">)</span>",
+                "type": "pp",
+                "id": "K3IQSitKXZnbn_shM9KK-118"
+            }
+        },
+        "K3IQSitKXZnbn_shM9KK-119": {
+            "type": "pp",
+            "title": "pipeline(from_slice_top6)",
+            "instance": "",
+            "ports": [],
+            "raw": {
+                "label": "<span style=\"font-size: 19px;\">pipeline(from_</span><font style=\"font-size: 19px;\">slice_top6</font><span style=\"font-size: 19px;\">)</span>",
+                "type": "pp",
+                "id": "K3IQSitKXZnbn_shM9KK-119"
+            }
+        },
+        "K3IQSitKXZnbn_shM9KK-120": {
+            "type": "pp",
+            "title": "pipeline(to_slice_top5)",
+            "instance": "",
+            "ports": [],
+            "raw": {
+                "label": "<span style=\"font-size: 19px;\">pipeline(to_</span><font style=\"font-size: 19px;\">slice_top5</font><span style=\"font-size: 19px;\">)</span>",
+                "type": "pp",
+                "id": "K3IQSitKXZnbn_shM9KK-120"
+            }
+        },
+        "K3IQSitKXZnbn_shM9KK-121": {
+            "type": "pp",
+            "title": "pipeline(from_slice_top5)",
+            "instance": "",
+            "ports": [],
+            "raw": {
+                "label": "<span style=\"font-size: 19px;\">pipeline(from_</span><font style=\"font-size: 19px;\">slice_top5</font><span style=\"font-size: 19px;\">)</span>",
+                "type": "pp",
+                "id": "K3IQSitKXZnbn_shM9KK-121"
+            }
+        },
+        "K3IQSitKXZnbn_shM9KK-122": {
+            "type": "pp",
+            "title": "pipeline(to_slice_top4)",
+            "instance": "",
+            "ports": [],
+            "raw": {
+                "label": "<span style=\"font-size: 19px;\">pipeline(to_</span><font style=\"font-size: 19px;\">slice_top4</font><span style=\"font-size: 19px;\">)</span>",
+                "type": "pp",
+                "id": "K3IQSitKXZnbn_shM9KK-122"
+            }
+        },
+        "K3IQSitKXZnbn_shM9KK-123": {
+            "type": "pp",
+            "title": "pipeline(from_slice_top4)",
+            "instance": "",
+            "ports": [],
+            "raw": {
+                "label": "<span style=\"font-size: 19px;\">pipeline(from_</span><font style=\"font-size: 19px;\">slice_top4</font><span style=\"font-size: 19px;\">)</span>",
+                "type": "pp",
+                "id": "K3IQSitKXZnbn_shM9KK-123"
+            }
+        },
+        "K3IQSitKXZnbn_shM9KK-135": {
+            "type": "pp",
+            "title": "pipeline(from_slice_top0)",
+            "instance": "",
+            "ports": [],
+            "raw": {
+                "label": "<font style=\"font-size: 19px;\">pipeline(from_<font style=\"\">slice_top0</font>)</font>",
+                "type": "pp",
+                "id": "K3IQSitKXZnbn_shM9KK-135"
+            }
+        },
+        "K3IQSitKXZnbn_shM9KK-137": {
+            "type": "pp",
+            "title": "pipeline(to_slice_top0)",
+            "instance": "",
+            "ports": [],
+            "raw": {
+                "label": "<span style=\"font-size: 19px;\">pipeline(to_</span><font style=\"font-size: 19px;\">slice_top0</font><span style=\"font-size: 19px;\">)</span>",
+                "type": "pp",
+                "id": "K3IQSitKXZnbn_shM9KK-137"
+            }
+        },
+        "K3IQSitKXZnbn_shM9KK-138": {
+            "type": "pp",
+            "title": "pipeline(from_slice_top1)",
+            "instance": "",
+            "ports": [],
+            "raw": {
+                "label": "<span style=\"font-size: 19px;\">pipeline(from_</span><font style=\"font-size: 19px;\">slice_top1</font><span style=\"font-size: 19px;\">)</span>",
+                "type": "pp",
+                "id": "K3IQSitKXZnbn_shM9KK-138"
+            }
+        },
+        "K3IQSitKXZnbn_shM9KK-140": {
+            "type": "pp",
+            "title": "pipeline(to_slice_top1)",
+            "instance": "",
+            "ports": [],
+            "raw": {
+                "label": "<span style=\"font-size: 19px;\">pipeline(to_</span><font style=\"font-size: 19px;\">slice_top1</font><span style=\"font-size: 19px;\">)</span>",
+                "type": "pp",
+                "id": "K3IQSitKXZnbn_shM9KK-140"
+            }
+        },
+        "K3IQSitKXZnbn_shM9KK-141": {
+            "type": "pp",
+            "title": "pipeline(from_slice_top2)",
+            "instance": "",
+            "ports": [],
+            "raw": {
+                "label": "<span style=\"font-size: 19px;\">pipeline(from_</span><font style=\"font-size: 19px;\">slice_top2</font><span style=\"font-size: 19px;\">)</span>",
+                "type": "pp",
+                "id": "K3IQSitKXZnbn_shM9KK-141"
+            }
+        },
+        "K3IQSitKXZnbn_shM9KK-143": {
+            "type": "pp",
+            "title": "pipeline(to_slice_top2)",
+            "instance": "",
+            "ports": [],
+            "raw": {
+                "label": "<span style=\"font-size: 19px;\">pipeline(to_</span><font style=\"font-size: 19px;\">slice_top2</font><span style=\"font-size: 19px;\">)</span>",
+                "type": "pp",
+                "id": "K3IQSitKXZnbn_shM9KK-143"
+            }
+        },
+        "K3IQSitKXZnbn_shM9KK-144": {
+            "type": "pp",
+            "title": "pipeline(from_slice_top3)",
+            "instance": "",
+            "ports": [],
+            "raw": {
+                "label": "<span style=\"font-size: 19px;\">pipeline(from_</span><font style=\"font-size: 19px;\">slice_top3</font><span style=\"font-size: 19px;\">)</span>",
+                "type": "pp",
+                "id": "K3IQSitKXZnbn_shM9KK-144"
+            }
+        },
+        "K3IQSitKXZnbn_shM9KK-145": {
+            "type": "pp",
+            "title": "pipeline(to_slice_top3)",
+            "instance": "",
+            "ports": [],
+            "raw": {
+                "label": "<span style=\"font-size: 19px;\">pipeline(to_</span><font style=\"font-size: 19px;\">slice_top3</font><span style=\"font-size: 19px;\">)</span>",
+                "type": "pp",
+                "id": "K3IQSitKXZnbn_shM9KK-145"
+            }
+        }
+    },
+    "ports": {},
+    "edges": {
+        "K3IQSitKXZnbn_shM9KK-107": {
+            "source_pin": "K3IQSitKXZnbn_shM9KK-21",
+            "target_pin": "K3IQSitKXZnbn_shM9KK-76",
+            "source_ip": "",
+            "target_ip": "",
+            "label": ""
+        },
+        "K3IQSitKXZnbn_shM9KK-108": {
+            "source_pin": "K3IQSitKXZnbn_shM9KK-21",
+            "target_pin": "K3IQSitKXZnbn_shM9KK-71",
+            "source_ip": "",
+            "target_ip": "",
+            "label": ""
+        },
+        "K3IQSitKXZnbn_shM9KK-161": {
+            "source_pin": "K3IQSitKXZnbn_shM9KK-21",
+            "target_pin": "K3IQSitKXZnbn_shM9KK-50",
+            "source_ip": "",
+            "target_ip": "",
+            "label": ""
+        },
+        "K3IQSitKXZnbn_shM9KK-103": {
+            "source_pin": "K3IQSitKXZnbn_shM9KK-46",
+            "target_pin": "K3IQSitKXZnbn_shM9KK-16",
+            "source_ip": "",
+            "target_ip": "",
+            "label": "master_bus_data_in"
+        },
+        "K3IQSitKXZnbn_shM9KK-113": {
+            "source_pin": "K3IQSitKXZnbn_shM9KK-46",
+            "target_pin": "K3IQSitKXZnbn_shM9KK-100",
+            "source_ip": "",
+            "target_ip": "",
+            "label": ""
+        },
+        "K3IQSitKXZnbn_shM9KK-160": {
+            "source_pin": "K3IQSitKXZnbn_shM9KK-50",
+            "target_pin": "K3IQSitKXZnbn_shM9KK-69",
+            "source_ip": "",
+            "target_ip": "",
+            "label": ""
+        },
+        "K3IQSitKXZnbn_shM9KK-94": {
+            "source_pin": "K3IQSitKXZnbn_shM9KK-70",
+            "target_pin": "K3IQSitKXZnbn_shM9KK-46",
+            "source_ip": "",
+            "target_ip": "",
+            "label": ""
+        },
+        "K3IQSitKXZnbn_shM9KK-117": {
+            "source_pin": "K3IQSitKXZnbn_shM9KK-90",
+            "target_pin": "K3IQSitKXZnbn_shM9KK-115",
+            "source_ip": "",
+            "target_ip": "",
+            "label": ""
+        },
+        "K3IQSitKXZnbn_shM9KK-96": {
+            "source_pin": "K3IQSitKXZnbn_shM9KK-16",
+            "target_pin": "K3IQSitKXZnbn_shM9KK-21",
+            "source_ip": "",
+            "target_ip": "",
+            "label": ""
+        },
+        "K3IQSitKXZnbn_shM9KK-116": {
+            "source_pin": "K3IQSitKXZnbn_shM9KK-100",
+            "target_pin": "K3IQSitKXZnbn_shM9KK-90",
+            "source_ip": "",
+            "target_ip": "",
+            "label": ""
+        },
+        "K3IQSitKXZnbn_shM9KK-126": {
+            "source_pin": "K3IQSitKXZnbn_shM9KK-104",
+            "target_pin": "K3IQSitKXZnbn_shM9KK-119",
+            "source_ip": "",
+            "target_ip": "",
+            "label": ""
+        },
+        "K3IQSitKXZnbn_shM9KK-131": {
+            "source_pin": "K3IQSitKXZnbn_shM9KK-105",
+            "target_pin": "K3IQSitKXZnbn_shM9KK-121",
+            "source_ip": "",
+            "target_ip": "",
+            "label": ""
+        },
+        "K3IQSitKXZnbn_shM9KK-134": {
+            "source_pin": "K3IQSitKXZnbn_shM9KK-106",
+            "target_pin": "K3IQSitKXZnbn_shM9KK-123",
+            "source_ip": "",
+            "target_ip": "",
+            "label": ""
+        },
+        "K3IQSitKXZnbn_shM9KK-158": {
+            "source_pin": "K3IQSitKXZnbn_shM9KK-109",
+            "target_pin": "K3IQSitKXZnbn_shM9KK-135",
+            "source_ip": "",
+            "target_ip": "",
+            "label": ""
+        },
+        "hWGYhqWYIOz65Dfhk7_v-2": {
+            "source_pin": "K3IQSitKXZnbn_shM9KK-110",
+            "target_pin": "K3IQSitKXZnbn_shM9KK-138",
+            "source_ip": "",
+            "target_ip": "",
+            "label": ""
+        },
+        "K3IQSitKXZnbn_shM9KK-151": {
+            "source_pin": "K3IQSitKXZnbn_shM9KK-111",
+            "target_pin": "K3IQSitKXZnbn_shM9KK-141",
+            "source_ip": "",
+            "target_ip": "",
+            "label": ""
+        },
+        "K3IQSitKXZnbn_shM9KK-148": {
+            "source_pin": "K3IQSitKXZnbn_shM9KK-112",
+            "target_pin": "K3IQSitKXZnbn_shM9KK-144",
+            "source_ip": "",
+            "target_ip": "",
+            "label": ""
+        },
+        "K3IQSitKXZnbn_shM9KK-124": {
+            "source_pin": "K3IQSitKXZnbn_shM9KK-115",
+            "target_pin": "K3IQSitKXZnbn_shM9KK-118",
+            "source_ip": "",
+            "target_ip": "",
+            "label": ""
+        },
+        "K3IQSitKXZnbn_shM9KK-125": {
+            "source_pin": "K3IQSitKXZnbn_shM9KK-118",
+            "target_pin": "K3IQSitKXZnbn_shM9KK-104",
+            "source_ip": "",
+            "target_ip": "",
+            "label": ""
+        },
+        "K3IQSitKXZnbn_shM9KK-127": {
+            "source_pin": "K3IQSitKXZnbn_shM9KK-119",
+            "target_pin": "K3IQSitKXZnbn_shM9KK-120",
+            "source_ip": "",
+            "target_ip": "",
+            "label": ""
+        },
+        "K3IQSitKXZnbn_shM9KK-129": {
+            "source_pin": "K3IQSitKXZnbn_shM9KK-120",
+            "target_pin": "K3IQSitKXZnbn_shM9KK-105",
+            "source_ip": "",
+            "target_ip": "",
+            "label": ""
+        },
+        "K3IQSitKXZnbn_shM9KK-132": {
+            "source_pin": "K3IQSitKXZnbn_shM9KK-121",
+            "target_pin": "K3IQSitKXZnbn_shM9KK-122",
+            "source_ip": "",
+            "target_ip": "",
+            "label": ""
+        },
+        "K3IQSitKXZnbn_shM9KK-133": {
+            "source_pin": "K3IQSitKXZnbn_shM9KK-122",
+            "target_pin": "K3IQSitKXZnbn_shM9KK-106",
+            "source_ip": "",
+            "target_ip": "",
+            "label": ""
+        },
+        "K3IQSitKXZnbn_shM9KK-146": {
+            "source_pin": "K3IQSitKXZnbn_shM9KK-123",
+            "target_pin": "K3IQSitKXZnbn_shM9KK-145",
+            "source_ip": "",
+            "target_ip": "",
+            "label": ""
+        },
+        "K3IQSitKXZnbn_shM9KK-159": {
+            "source_pin": "K3IQSitKXZnbn_shM9KK-135",
+            "target_pin": "K3IQSitKXZnbn_shM9KK-16",
+            "source_ip": "",
+            "target_ip": "",
+            "label": "secondary_bus_data_in"
+        },
+        "hWGYhqWYIOz65Dfhk7_v-1": {
+            "source_pin": "K3IQSitKXZnbn_shM9KK-137",
+            "target_pin": "K3IQSitKXZnbn_shM9KK-109",
+            "source_ip": "",
+            "target_ip": "",
+            "label": ""
+        },
+        "K3IQSitKXZnbn_shM9KK-156": {
+            "source_pin": "K3IQSitKXZnbn_shM9KK-138",
+            "target_pin": "K3IQSitKXZnbn_shM9KK-137",
+            "source_ip": "",
+            "target_ip": "",
+            "label": ""
+        },
+        "K3IQSitKXZnbn_shM9KK-153": {
+            "source_pin": "K3IQSitKXZnbn_shM9KK-140",
+            "target_pin": "K3IQSitKXZnbn_shM9KK-110",
+            "source_ip": "",
+            "target_ip": "",
+            "label": ""
+        },
+        "K3IQSitKXZnbn_shM9KK-152": {
+            "source_pin": "K3IQSitKXZnbn_shM9KK-141",
+            "target_pin": "K3IQSitKXZnbn_shM9KK-140",
+            "source_ip": "",
+            "target_ip": "",
+            "label": ""
+        },
+        "K3IQSitKXZnbn_shM9KK-150": {
+            "source_pin": "K3IQSitKXZnbn_shM9KK-143",
+            "target_pin": "K3IQSitKXZnbn_shM9KK-111",
+            "source_ip": "",
+            "target_ip": "",
+            "label": ""
+        },
+        "K3IQSitKXZnbn_shM9KK-149": {
+            "source_pin": "K3IQSitKXZnbn_shM9KK-144",
+            "target_pin": "K3IQSitKXZnbn_shM9KK-143",
+            "source_ip": "",
+            "target_ip": "",
+            "label": ""
+        },
+        "K3IQSitKXZnbn_shM9KK-147": {
+            "source_pin": "K3IQSitKXZnbn_shM9KK-145",
+            "target_pin": "K3IQSitKXZnbn_shM9KK-112",
+            "source_ip": "",
+            "target_ip": "",
+            "label": ""
+        }
+    }
+}

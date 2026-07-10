@@ -1,0 +1,1394 @@
+{
+  "DATAPATH0": {
+    "pin_path": [
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-169",
+        "pin_name": "ssn_bus_data_in[15:0]",
+        "pin_io": "output",
+        "ip": "ssn_host_inst_1",
+        "ip_type": "ssn_host_interface"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-103",
+        "pin_name": "bus_data_in",
+        "pin_io": "input",
+        "ip": "ssn_receiver1xpipeline_inst_1",
+        "ip_type": "ssn_receiver1xpipeline"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-107",
+        "pin_name": "bus_data_out",
+        "pin_io": "output",
+        "ip": "ssn_receiver1xpipeline_inst_1",
+        "ip_type": "ssn_receiver1xpipeline"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-29",
+        "pin_name": "master_bus_data_in",
+        "pin_io": "input",
+        "ip": "ssn_multiplexer_inst_1",
+        "ip_type": "ssn_multiplexer"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-33",
+        "pin_name": "bus_data_out",
+        "pin_io": "output",
+        "ip": "ssn_multiplexer_inst_1",
+        "ip_type": "ssn_multiplexer"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-9",
+        "pin_name": "bus_data_in",
+        "pin_io": "input",
+        "ip": "ssn_scanhost_inst_1",
+        "ip_type": "ssn_scanhost"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-21",
+        "pin_name": "bus_data_out",
+        "pin_io": "output",
+        "ip": "ssn_scanhost_inst_1",
+        "ip_type": "ssn_scanhost"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-1",
+        "pin_name": "bus_data_in",
+        "pin_io": "input",
+        "ip": "ssn_outputpipeline_inst_1",
+        "ip_type": "ssn_outputpipeline"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-5",
+        "pin_name": "bus_data_out",
+        "pin_io": "output",
+        "ip": "ssn_outputpipeline_inst_1",
+        "ip_type": "ssn_outputpipeline"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-171",
+        "pin_name": "ssn_bus_data_out[15:0]",
+        "pin_io": "input",
+        "ip": "ssn_host_inst_1",
+        "ip_type": "ssn_host_interface"
+      }
+    ],
+    "ip_path": [
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-166",
+        "ip": "ssn_host_inst_1",
+        "ip_type": "ssn_host_interface"
+      },
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-102",
+        "ip": "ssn_receiver1xpipeline_inst_1",
+        "ip_type": "ssn_receiver1xpipeline"
+      },
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-26",
+        "ip": "ssn_multiplexer_inst_1",
+        "ip_type": "ssn_multiplexer"
+      },
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-8",
+        "ip": "ssn_scanhost_inst_1",
+        "ip_type": "ssn_scanhost"
+      },
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-0",
+        "ip": "ssn_outputpipeline_inst_1",
+        "ip_type": "ssn_outputpipeline"
+      },
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-166",
+        "ip": "ssn_host_inst_1",
+        "ip_type": "ssn_host_interface"
+      }
+    ],
+    "order": {
+      "ssn_host_inst_1": {
+        "type": "ssn_host_interface",
+        "instance_name": "ssn_host_inst_1",
+        "params": {}
+      },
+      "ssn_outputpipeline_inst_1": {
+        "type": "ssn_outputpipeline",
+        "instance_name": "ssn_outputpipeline_inst_1",
+        "params": {}
+      },
+      "ssn_scanhost_inst_1": {
+        "type": "ssn_scanhost",
+        "instance_name": "ssn_scanhost_inst_1",
+        "params": {
+          "ssh_id": "11",
+          "occ_present": "on"
+        }
+      },
+      "ssn_multiplexer_inst_1": {
+        "type": "ssn_multiplexer",
+        "instance_name": "ssn_multiplexer_inst_1",
+        "params": {},
+        "smux_secondary": {
+          "ssn_pipeline_inst_1": {
+            "type": "ssn_pipeline",
+            "instance_name": "ssn_pipeline_inst_1",
+            "params": {}
+          }
+        }
+      },
+      "ssn_receiver1xpipeline_inst_1": {
+        "type": "ssn_receiver1xpipeline",
+        "instance_name": "ssn_receiver1xpipeline_inst_1",
+        "params": {},
+        "ExtraOutputPath": [
+          {
+            "ssn_pipeline_inst_5": {
+              "type": "ssn_pipeline",
+              "instance_name": "ssn_pipeline_inst_5",
+              "params": {}
+            },
+            "ssn_pipeline_inst_6": {
+              "type": "ssn_pipeline",
+              "instance_name": "ssn_pipeline_inst_6",
+              "params": {}
+            }
+          }
+        ]
+      }
+    },
+    "connections": {
+      "entry_pins": [
+        "ssn_bus_data_in[15:0]"
+      ],
+      "exit_pins": [
+        "ssn_bus_data_out[15:0]"
+      ]
+    },
+    "output_bus_width": 16
+  },
+  "DATAPATH1": {
+    "pin_path": [
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-81",
+        "pin_name": "U0_ssn_from_bus_data_out[3:0]",
+        "pin_io": "output",
+        "ip": "ssn_slave_inst_2",
+        "ip_type": "ssn_slave_interface"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-61",
+        "pin_name": "bus_data_in",
+        "pin_io": "input",
+        "ip": "ssn_pipeline_inst_3",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-65",
+        "pin_name": "bus_data_out",
+        "pin_io": "output",
+        "ip": "ssn_pipeline_inst_3",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-53",
+        "pin_name": "bus_data_in",
+        "pin_io": "input",
+        "ip": "ssn_pipeline_inst_2",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-57",
+        "pin_name": "bus_data_out",
+        "pin_io": "output",
+        "ip": "ssn_pipeline_inst_2",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-39",
+        "pin_name": "U0_ssn_to_bus_data_in[3:0]",
+        "pin_io": "input",
+        "ip": "ssn_slave_inst_1",
+        "ip_type": "ssn_slave_interface"
+      }
+    ],
+    "ip_path": [
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-76",
+        "ip": "ssn_slave_inst_2",
+        "ip_type": "ssn_slave_interface"
+      },
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-60",
+        "ip": "ssn_pipeline_inst_3",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-52",
+        "ip": "ssn_pipeline_inst_2",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-36",
+        "ip": "ssn_slave_inst_1",
+        "ip_type": "ssn_slave_interface"
+      }
+    ],
+    "order": {
+      "ssn_slave_inst_1": {
+        "type": "ssn_slave_interface",
+        "instance_name": "ssn_slave_inst_1",
+        "params": {}
+      },
+      "ssn_pipeline_inst_2": {
+        "type": "ssn_pipeline",
+        "instance_name": "ssn_pipeline_inst_2",
+        "params": {}
+      "ssn_pipeline_inst_3": {
+        "type": "ssn_pipeline",
+        "instance_name": "ssn_pipeline_inst_3",
+        "params": {}
+      },
+      "ssn_slave_inst_2": {
+        "type": "ssn_slave_interface",
+        "instance_name": "ssn_slave_inst_2",
+        "params": {}
+      }
+    },
+    "connections": {
+      "entry_pins": [
+        "U0_ssn_from_bus_data_out[3:0]"
+      ],
+      "exit_pins": [
+        "U0_ssn_to_bus_data_in[3:0]"
+      ]
+    },
+    "output_bus_width": 4
+  },
+  "DATAPATH2": {
+    "pin_path": [
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-89",
+        "pin_name": "U0_ssn_from_bus_data_out[3:0]",
+        "pin_io": "output",
+        "ip": "ssn_slave_inst_3",
+        "ip_type": "ssn_slave_interface"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-127",
+        "pin_name": "bus_data_in",
+        "pin_io": "input",
+        "ip": "ssn_pipeline_inst_7",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-131",
+        "pin_name": "bus_data_out",
+        "pin_io": "output",
+        "ip": "ssn_pipeline_inst_7",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-139",
+        "pin_name": "bus_data_in",
+        "pin_io": "input",
+        "ip": "ssn_pipeline_inst_8",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-143",
+        "pin_name": "bus_data_out",
+        "pin_io": "output",
+        "ip": "ssn_pipeline_inst_8",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-95",
+        "pin_name": "U0_ssn_to_bus_data_in[3:0]",
+        "pin_io": "input",
+        "ip": "ssn_slave_inst_4",
+        "ip_type": "ssn_slave_interface"
+      }
+    ],
+    "ip_path": [
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-84",
+        "ip": "ssn_slave_inst_3",
+        "ip_type": "ssn_slave_interface"
+      },
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-126",
+        "ip": "ssn_pipeline_inst_7",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-138",
+        "ip": "ssn_pipeline_inst_8",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-92",
+        "ip": "ssn_slave_inst_4",
+        "ip_type": "ssn_slave_interface"
+      }
+    ],
+    "order": {
+      "ssn_slave_inst_4": {
+        "type": "ssn_slave_interface",
+        "instance_name": "ssn_slave_inst_4",
+        "params": {}
+      },
+      "ssn_pipeline_inst_8": {
+        "type": "ssn_pipeline",
+        "instance_name": "ssn_pipeline_inst_8",
+        "params": {}
+      },
+      "ssn_pipeline_inst_7": {
+        "type": "ssn_pipeline",
+        "instance_name": "ssn_pipeline_inst_7",
+        "params": {}
+      },
+      "ssn_slave_inst_3": {
+        "type": "ssn_slave_interface",
+        "instance_name": "ssn_slave_inst_3",
+        "params": {}
+      }
+    },
+    "connections": {
+      "entry_pins": [
+        "U0_ssn_from_bus_data_out[3:0]"
+      ],
+      "exit_pins": [
+        "U0_ssn_to_bus_data_in[3:0]"
+      ]
+    },
+    "output_bus_width": 4
+  },
+  "DATAPATH3": {
+    "pin_path": [
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-97",
+        "pin_name": "U0_ssn_from_bus_data_out[3:0]",
+        "pin_io": "output",
+        "ip": "ssn_slave_inst_4",
+        "ip_type": "ssn_slave_interface"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-149",
+        "pin_name": "bus_data_in",
+        "pin_io": "input",
+        "ip": "ssn_pipeline_inst_9",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-153",
+        "pin_name": "bus_data_out",
+        "pin_io": "output",
+        "ip": "ssn_pipeline_inst_9",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-69",
+        "pin_name": "bus_data_in",
+        "pin_io": "input",
+        "ip": "ssn_pipeline_inst_4",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-73",
+        "pin_name": "bus_data_out",
+        "pin_io": "output",
+        "ip": "ssn_pipeline_inst_4",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-79",
+        "pin_name": "U0_ssn_to_bus_data_in[3:0]",
+        "pin_io": "input",
+        "ip": "ssn_slave_inst_2",
+        "ip_type": "ssn_slave_interface"
+      }
+    ],
+    "ip_path": [
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-92",
+        "ip": "ssn_slave_inst_4",
+        "ip_type": "ssn_slave_interface"
+      },
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-148",
+        "ip": "ssn_pipeline_inst_9",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-68",
+        "ip": "ssn_pipeline_inst_4",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-76",
+        "ip": "ssn_slave_inst_2",
+        "ip_type": "ssn_slave_interface"
+      }
+    ],
+    "order": {
+      "ssn_slave_inst_2": {
+        "type": "ssn_slave_interface",
+        "instance_name": "ssn_slave_inst_2",
+        "params": {}
+      },
+      "ssn_pipeline_inst_4": {
+        "type": "ssn_pipeline",
+        "instance_name": "ssn_pipeline_inst_4",
+        "params": {}
+      },
+      "ssn_pipeline_inst_9": {
+        "type": "ssn_pipeline",
+        "instance_name": "ssn_pipeline_inst_9",
+        "params": {}
+      },
+      "ssn_slave_inst_4": {
+        "type": "ssn_slave_interface",
+        "instance_name": "ssn_slave_inst_4",
+        "params": {}
+      }
+    },
+    "connections": {
+      "entry_pins": [
+        "U0_ssn_from_bus_data_out[3:0]"
+      ],
+      "exit_pins": [
+        "U0_ssn_to_bus_data_in[3:0]"
+      ]
+    },
+    "output_bus_width": 4
+  }
+}
+{
+  "DATAPATH0": {
+    "pin_path": [
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-169",
+        "pin_name": "ssn_bus_data_in[15:0]",
+        "pin_io": "output",
+        "ip": "ssn_host_inst_1",
+        "ip_type": "ssn_host_interface"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-103",
+        "pin_name": "bus_data_in",
+        "pin_io": "input",
+        "ip": "ssn_receiver1xpipeline_inst_1",
+        "ip_type": "ssn_receiver1xpipeline"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-107",
+        "pin_name": "bus_data_out",
+        "pin_io": "output",
+        "ip": "ssn_receiver1xpipeline_inst_1",
+        "ip_type": "ssn_receiver1xpipeline"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-29",
+        "pin_name": "master_bus_data_in",
+        "pin_io": "input",
+        "ip": "ssn_multiplexer_inst_1",
+        "ip_type": "ssn_multiplexer"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-33",
+        "pin_name": "bus_data_out",
+        "pin_io": "output",
+        "ip": "ssn_multiplexer_inst_1",
+        "ip_type": "ssn_multiplexer"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-9",
+        "pin_name": "bus_data_in",
+        "pin_io": "input",
+        "ip": "ssn_scanhost_inst_1",
+        "ip_type": "ssn_scanhost"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-21",
+        "pin_name": "bus_data_out",
+        "pin_io": "output",
+        "ip": "ssn_scanhost_inst_1",
+        "ip_type": "ssn_scanhost"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-1",
+        "pin_name": "bus_data_in",
+        "pin_io": "input",
+        "ip": "ssn_outputpipeline_inst_1",
+        "ip_type": "ssn_outputpipeline"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-5",
+        "pin_name": "bus_data_out",
+        "pin_io": "output",
+        "ip": "ssn_outputpipeline_inst_1",
+        "ip_type": "ssn_outputpipeline"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-171",
+        "pin_name": "ssn_bus_data_out[15:0]",
+        "pin_io": "input",
+        "ip": "ssn_host_inst_1",
+        "ip_type": "ssn_host_interface"
+      }
+    ],
+    "ip_path": [
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-166",
+        "ip": "ssn_host_inst_1",
+        "ip_type": "ssn_host_interface"
+      },
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-102",
+        "ip": "ssn_receiver1xpipeline_inst_1",
+        "ip_type": "ssn_receiver1xpipeline"
+      },
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-26",
+        "ip": "ssn_multiplexer_inst_1",
+        "ip_type": "ssn_multiplexer"
+      },
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-8",
+        "ip": "ssn_scanhost_inst_1",
+        "ip_type": "ssn_scanhost"
+      },
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-0",
+        "ip": "ssn_outputpipeline_inst_1",
+        "ip_type": "ssn_outputpipeline"
+      },
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-166",
+        "ip": "ssn_host_inst_1",
+        "ip_type": "ssn_host_interface"
+      }
+    ],
+    "order": {
+      "ssn_host_inst_1": {
+        "type": "ssn_host_interface",
+        "instance_name": "ssn_host_inst_1",
+        "params": {}
+      },
+      "ssn_outputpipeline_inst_1": {
+        "type": "ssn_outputpipeline",
+        "instance_name": "ssn_outputpipeline_inst_1",
+        "params": {}
+      },
+      "ssn_scanhost_inst_1": {
+        "type": "ssn_scanhost",
+        "instance_name": "ssn_scanhost_inst_1",
+        "params": {
+          "ssh_id": "11",
+          "occ_present": "on"
+        }
+      },
+      "ssn_multiplexer_inst_1": {
+        "type": "ssn_multiplexer",
+        "instance_name": "ssn_multiplexer_inst_1",
+        "params": {},
+        "smux_secondary": {
+          "ssn_pipeline_inst_1": {
+            "type": "ssn_pipeline",
+            "instance_name": "ssn_pipeline_inst_1",
+            "params": {}
+          }
+        }
+      },
+      "ssn_receiver1xpipeline_inst_1": {
+        "type": "ssn_receiver1xpipeline",
+        "instance_name": "ssn_receiver1xpipeline_inst_1",
+        "params": {},
+        "ExtraOutputPath": [
+          {
+            "ssn_pipeline_inst_5": {
+              "type": "ssn_pipeline",
+              "instance_name": "ssn_pipeline_inst_5",
+              "params": {}
+            },
+            "ssn_pipeline_inst_6": {
+              "type": "ssn_pipeline",
+              "instance_name": "ssn_pipeline_inst_6",
+              "params": {}
+            }
+          }
+        ]
+      }
+    },
+    "connections": {
+      "entry_pins": [
+        "ssn_bus_data_in[15:0]"
+      ],
+      "exit_pins": [
+        "ssn_bus_data_out[15:0]"
+      ]
+    },
+    "output_bus_width": 16
+  },
+  "DATAPATH1": {
+    "pin_path": [
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-81",
+        "pin_name": "U0_ssn_from_bus_data_out[3:0]",
+        "pin_io": "output",
+        "ip": "ssn_slave_inst_2",
+        "ip_type": "ssn_slave_interface"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-61",
+        "pin_name": "bus_data_in",
+        "pin_io": "input",
+        "ip": "ssn_pipeline_inst_3",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-65",
+        "pin_name": "bus_data_out",
+        "pin_io": "output",
+        "ip": "ssn_pipeline_inst_3",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-53",
+        "pin_name": "bus_data_in",
+        "pin_io": "input",
+        "ip": "ssn_pipeline_inst_2",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-57",
+        "pin_name": "bus_data_out",
+        "pin_io": "output",
+        "ip": "ssn_pipeline_inst_2",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-39",
+        "pin_name": "U0_ssn_to_bus_data_in[3:0]",
+        "pin_io": "input",
+        "ip": "ssn_slave_inst_1",
+        "ip_type": "ssn_slave_interface"
+      }
+    ],
+    "ip_path": [
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-76",
+        "ip": "ssn_slave_inst_2",
+        "ip_type": "ssn_slave_interface"
+      },
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-60",
+        "ip": "ssn_pipeline_inst_3",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-52",
+        "ip": "ssn_pipeline_inst_2",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-36",
+        "ip": "ssn_slave_inst_1",
+        "ip_type": "ssn_slave_interface"
+      }
+    ],
+    "order": {
+      "ssn_slave_inst_1": {
+        "type": "ssn_slave_interface",
+        "instance_name": "ssn_slave_inst_1",
+        "params": {}
+      },
+      "ssn_pipeline_inst_2": {
+        "type": "ssn_pipeline",
+        "instance_name": "ssn_pipeline_inst_2",
+        "params": {}
+      },
+      "ssn_pipeline_inst_3": {
+        "type": "ssn_pipeline",
+        "instance_name": "ssn_pipeline_inst_3",
+        "params": {}
+      },
+      "ssn_slave_inst_2": {
+        "type": "ssn_slave_interface",
+        "instance_name": "ssn_slave_inst_2",
+        "params": {}
+      }
+    },
+    "connections": {
+      "entry_pins": [
+        "U0_ssn_from_bus_data_out[3:0]"
+      ],
+      "exit_pins": [
+        "U0_ssn_to_bus_data_in[3:0]"
+      ]
+    },
+    "output_bus_width": 4
+  },
+  "DATAPATH2": {
+    "pin_path": [
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-89",
+        "pin_name": "U0_ssn_from_bus_data_out[3:0]",
+        "pin_io": "output",
+        "ip": "ssn_slave_inst_3",
+        "ip_type": "ssn_slave_interface"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-127",
+        "pin_name": "bus_data_in",
+        "pin_io": "input",
+        "ip": "ssn_pipeline_inst_7",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-131",
+        "pin_name": "bus_data_out",
+        "pin_io": "output",
+        "ip": "ssn_pipeline_inst_7",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-139",
+        "pin_name": "bus_data_in",
+        "pin_io": "input",
+        "ip": "ssn_pipeline_inst_8",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-143",
+        "pin_name": "bus_data_out",
+        "pin_io": "output",
+        "ip": "ssn_pipeline_inst_8",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-95",
+        "pin_name": "U0_ssn_to_bus_data_in[3:0]",
+        "pin_io": "input",
+        "ip": "ssn_slave_inst_4",
+        "ip_type": "ssn_slave_interface"
+      }
+    ],
+    "ip_path": [
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-84",
+        "ip": "ssn_slave_inst_3",
+        "ip_type": "ssn_slave_interface"
+      },
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-126",
+        "ip": "ssn_pipeline_inst_7",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-138",
+        "ip": "ssn_pipeline_inst_8",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-92",
+        "ip": "ssn_slave_inst_4",
+        "ip_type": "ssn_slave_interface"
+      }
+    ],
+    "order": {
+      "ssn_slave_inst_4": {
+        "type": "ssn_slave_interface",
+        "instance_name": "ssn_slave_inst_4",
+        "params": {}
+      },
+      "ssn_pipeline_inst_8": {
+        "type": "ssn_pipeline",
+        "instance_name": "ssn_pipeline_inst_8",
+        "params": {}
+      },
+      "ssn_pipeline_inst_7": {
+        "type": "ssn_pipeline",
+        "instance_name": "ssn_pipeline_inst_7",
+        "params": {}
+      },
+      "ssn_slave_inst_3": {
+        "type": "ssn_slave_interface",
+        "instance_name": "ssn_slave_inst_3",
+        "params": {}
+      }
+    },
+    "connections": {
+      "entry_pins": [
+        "U0_ssn_from_bus_data_out[3:0]"
+      ],
+      "exit_pins": [
+        "U0_ssn_to_bus_data_in[3:0]"
+      ]
+    },
+    "output_bus_width": 4
+  },
+  "DATAPATH3": {
+    "pin_path": [
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-97",
+        "pin_name": "U0_ssn_from_bus_data_out[3:0]",
+        "pin_io": "output",
+        "ip": "ssn_slave_inst_4",
+        "ip_type": "ssn_slave_interface"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-149",
+        "pin_name": "bus_data_in",
+        "pin_io": "input",
+        "ip": "ssn_pipeline_inst_9",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-153",
+        "pin_name": "bus_data_out",
+        "pin_io": "output",
+        "ip": "ssn_pipeline_inst_9",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-69",
+        "pin_name": "bus_data_in",
+        "pin_io": "input",
+        "ip": "ssn_pipeline_inst_4",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-73",
+        "pin_name": "bus_data_out",
+        "pin_io": "output",
+        "ip": "ssn_pipeline_inst_4",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-79",
+        "pin_name": "U0_ssn_to_bus_data_in[3:0]",
+        "pin_io": "input",
+        "ip": "ssn_slave_inst_2",
+        "ip_type": "ssn_slave_interface"
+      }
+    ],
+    "ip_path": [
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-92",
+        "ip": "ssn_slave_inst_4",
+        "ip_type": "ssn_slave_interface"
+      },
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-148",
+        "ip": "ssn_pipeline_inst_9",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-68",
+        "ip": "ssn_pipeline_inst_4",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-76",
+        "ip": "ssn_slave_inst_2",
+        "ip_type": "ssn_slave_interface"
+      }
+    ],
+    "order": {
+      "ssn_slave_inst_2": {
+        "type": "ssn_slave_interface",
+        "instance_name": "ssn_slave_inst_2",
+        "params": {}
+      },
+      "ssn_pipeline_inst_4": {
+        "type": "ssn_pipeline",
+        "instance_name": "ssn_pipeline_inst_4",
+        "params": {}
+      },
+      "ssn_pipeline_inst_9": {
+        "type": "ssn_pipeline",
+        "instance_name": "ssn_pipeline_inst_9",
+        "params": {}
+      },
+      "ssn_slave_inst_4": {
+        "type": "ssn_slave_interface",
+        "instance_name": "ssn_slave_inst_4",
+        "params": {}
+      }
+    },
+    "connections": {
+      "entry_pins": [
+        "U0_ssn_from_bus_data_out[3:0]"
+      ],
+      "exit_pins": [
+        "U0_ssn_to_bus_data_in[3:0]"
+      ]
+    },
+    "output_bus_width": 4
+  }
+}
+{
+  "DATAPATH0": {
+    "pin_path": [
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-169",
+        "pin_name": "ssn_bus_data_in[15:0]",
+        "pin_io": "output",
+        "ip": "ssn_host_inst_1",
+        "ip_type": "ssn_host_interface"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-103",
+        "pin_name": "bus_data_in",
+        "pin_io": "input",
+        "ip": "ssn_receiver1xpipeline_inst_1",
+        "ip_type": "ssn_receiver1xpipeline"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-107",
+        "pin_name": "bus_data_out",
+        "pin_io": "output",
+        "ip": "ssn_receiver1xpipeline_inst_1",
+        "ip_type": "ssn_receiver1xpipeline"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-29",
+        "pin_name": "master_bus_data_in",
+        "pin_io": "input",
+        "ip": "ssn_multiplexer_inst_1",
+        "ip_type": "ssn_multiplexer"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-33",
+        "pin_name": "bus_data_out",
+        "pin_io": "output",
+        "ip": "ssn_multiplexer_inst_1",
+        "ip_type": "ssn_multiplexer"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-9",
+        "pin_name": "bus_data_in",
+        "pin_io": "input",
+        "ip": "ssn_scanhost_inst_1",
+        "ip_type": "ssn_scanhost"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-21",
+        "pin_name": "bus_data_out",
+        "pin_io": "output",
+        "ip": "ssn_scanhost_inst_1",
+        "ip_type": "ssn_scanhost"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-1",
+        "pin_name": "bus_data_in",
+        "pin_io": "input",
+        "ip": "ssn_outputpipeline_inst_1",
+        "ip_type": "ssn_outputpipeline"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-5",
+        "pin_name": "bus_data_out",
+        "pin_io": "output",
+        "ip": "ssn_outputpipeline_inst_1",
+        "ip_type": "ssn_outputpipeline"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-171",
+        "pin_name": "ssn_bus_data_out[15:0]",
+        "pin_io": "input",
+        "ip": "ssn_host_inst_1",
+        "ip_type": "ssn_host_interface"
+      }
+    ],
+    "ip_path": [
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-166",
+        "ip": "ssn_host_inst_1",
+        "ip_type": "ssn_host_interface"
+      },
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-102",
+        "ip": "ssn_receiver1xpipeline_inst_1",
+        "ip_type": "ssn_receiver1xpipeline"
+      },
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-26",
+        "ip": "ssn_multiplexer_inst_1",
+        "ip_type": "ssn_multiplexer"
+      },
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-8",
+        "ip": "ssn_scanhost_inst_1",
+        "ip_type": "ssn_scanhost"
+      },
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-0",
+        "ip": "ssn_outputpipeline_inst_1",
+        "ip_type": "ssn_outputpipeline"
+      },
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-166",
+        "ip": "ssn_host_inst_1",
+        "ip_type": "ssn_host_interface"
+      }
+    ],
+    "order": {
+      "ssn_host_inst_1": {
+        "type": "ssn_host_interface",
+        "instance_name": "ssn_host_inst_1",
+        "params": {}
+      },
+      "ssn_outputpipeline_inst_1": {
+        "type": "ssn_outputpipeline",
+        "instance_name": "ssn_outputpipeline_inst_1",
+        "params": {}
+      },
+      "ssn_scanhost_inst_1": {
+        "type": "ssn_scanhost",
+        "instance_name": "ssn_scanhost_inst_1",
+        "params": {
+          "ssh_id": "11",
+          "occ_present": "on"
+        }
+      },
+      "ssn_multiplexer_inst_1": {
+        "type": "ssn_multiplexer",
+        "instance_name": "ssn_multiplexer_inst_1",
+        "params": {},
+        "smux_secondary": {
+          "ssn_pipeline_inst_1": {
+            "type": "ssn_pipeline",
+            "instance_name": "ssn_pipeline_inst_1",
+            "params": {}
+          }
+        }
+      },
+      "ssn_receiver1xpipeline_inst_1": {
+        "type": "ssn_receiver1xpipeline",
+        "instance_name": "ssn_receiver1xpipeline_inst_1",
+        "params": {},
+        "ExtraOutputPath": [
+          {
+            "ssn_pipeline_inst_5": {
+              "type": "ssn_pipeline",
+              "instance_name": "ssn_pipeline_inst_5",
+              "params": {}
+            },
+            "ssn_pipeline_inst_6": {
+              "type": "ssn_pipeline",
+              "instance_name": "ssn_pipeline_inst_6",
+              "params": {}
+            }
+          }
+        ]
+      }
+    },
+    "connections": {
+      "entry_pins": [
+        "ssn_bus_data_in[15:0]"
+      ],
+      "exit_pins": [
+        "ssn_bus_data_out[15:0]"
+      ]
+    },
+    "output_bus_width": 16
+  },
+  "DATAPATH1": {
+    "pin_path": [
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-81",
+        "pin_name": "U0_ssn_from_bus_data_out[3:0]",
+        "pin_io": "output",
+        "ip": "ssn_slave_inst_2",
+        "ip_type": "ssn_slave_interface"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-61",
+        "pin_name": "bus_data_in",
+        "pin_io": "input",
+        "ip": "ssn_pipeline_inst_3",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-65",
+        "pin_name": "bus_data_out",
+        "pin_io": "output",
+        "ip": "ssn_pipeline_inst_3",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-53",
+        "pin_name": "bus_data_in",
+        "pin_io": "input",
+        "ip": "ssn_pipeline_inst_2",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-57",
+        "pin_name": "bus_data_out",
+        "pin_io": "output",
+        "ip": "ssn_pipeline_inst_2",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-39",
+        "pin_name": "U0_ssn_to_bus_data_in[3:0]",
+        "pin_io": "input",
+        "ip": "ssn_slave_inst_1",
+        "ip_type": "ssn_slave_interface"
+      }
+    ],
+    "ip_path": [
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-76",
+        "ip": "ssn_slave_inst_2",
+        "ip_type": "ssn_slave_interface"
+      },
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-60",
+        "ip": "ssn_pipeline_inst_3",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-52",
+        "ip": "ssn_pipeline_inst_2",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-36",
+        "ip": "ssn_slave_inst_1",
+        "ip_type": "ssn_slave_interface"
+      }
+    ],
+    "order": {
+      "ssn_slave_inst_1": {
+        "type": "ssn_slave_interface",
+        "instance_name": "ssn_slave_inst_1",
+        "params": {}
+      },
+      "ssn_pipeline_inst_2": {
+        "type": "ssn_pipeline",
+        "instance_name": "ssn_pipeline_inst_2",
+        "params": {}
+      },
+      "ssn_pipeline_inst_3": {
+        "type": "ssn_pipeline",
+        "instance_name": "ssn_pipeline_inst_3",
+        "params": {}
+      },
+      "ssn_slave_inst_2": {
+        "type": "ssn_slave_interface",
+        "instance_name": "ssn_slave_inst_2",
+        "params": {}
+      }
+    },
+    "connections": {
+      "entry_pins": [
+        "U0_ssn_from_bus_data_out[3:0]"
+      ],
+      "exit_pins": [
+        "U0_ssn_to_bus_data_in[3:0]"
+      ]
+    },
+    "output_bus_width": 4
+  },
+  "DATAPATH2": {
+    "pin_path": [
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-89",
+        "pin_name": "U0_ssn_from_bus_data_out[3:0]",
+        "pin_io": "output",
+        "ip": "ssn_slave_inst_3",
+        "ip_type": "ssn_slave_interface"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-127",
+        "pin_name": "bus_data_in",
+        "pin_io": "input",
+        "ip": "ssn_pipeline_inst_7",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-131",
+        "pin_name": "bus_data_out",
+        "pin_io": "output",
+        "ip": "ssn_pipeline_inst_7",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-139",
+        "pin_name": "bus_data_in",
+        "pin_io": "input",
+        "ip": "ssn_pipeline_inst_8",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-143",
+        "pin_name": "bus_data_out",
+        "pin_io": "output",
+        "ip": "ssn_pipeline_inst_8",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-95",
+        "pin_name": "U0_ssn_to_bus_data_in[3:0]",
+        "pin_io": "input",
+        "ip": "ssn_slave_inst_4",
+        "ip_type": "ssn_slave_interface"
+      }
+    ],
+    "ip_path": [
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-84",
+        "ip": "ssn_slave_inst_3",
+        "ip_type": "ssn_slave_interface"
+      },
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-126",
+        "ip": "ssn_pipeline_inst_7",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-138",
+        "ip": "ssn_pipeline_inst_8",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-92",
+        "ip": "ssn_slave_inst_4",
+        "ip_type": "ssn_slave_interface"
+      }
+    ],
+    "order": {
+      "ssn_slave_inst_4": {
+        "type": "ssn_slave_interface",
+        "instance_name": "ssn_slave_inst_4",
+        "params": {}
+      },
+      "ssn_pipeline_inst_8": {
+        "type": "ssn_pipeline",
+        "instance_name": "ssn_pipeline_inst_8",
+        "params": {}
+      },
+      "ssn_pipeline_inst_7": {
+        "type": "ssn_pipeline",
+        "instance_name": "ssn_pipeline_inst_7",
+        "params": {}
+      },
+      "ssn_slave_inst_3": {
+        "type": "ssn_slave_interface",
+        "instance_name": "ssn_slave_inst_3",
+        "params": {}
+      }
+    },
+    "connections": {
+      "entry_pins": [
+        "U0_ssn_from_bus_data_out[3:0]"
+      ],
+      "exit_pins": [
+        "U0_ssn_to_bus_data_in[3:0]"
+      ]
+    },
+    "output_bus_width": 4
+  },
+  "DATAPATH3": {
+    "pin_path": [
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-97",
+        "pin_name": "U0_ssn_from_bus_data_out[3:0]",
+        "pin_io": "output",
+        "ip": "ssn_slave_inst_4",
+        "ip_type": "ssn_slave_interface"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-149",
+        "pin_name": "bus_data_in",
+        "pin_io": "input",
+        "ip": "ssn_pipeline_inst_9",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-153",
+        "pin_name": "bus_data_out",
+        "pin_io": "output",
+        "ip": "ssn_pipeline_inst_9",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-69",
+        "pin_name": "bus_data_in",
+        "pin_io": "input",
+        "ip": "ssn_pipeline_inst_4",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-73",
+        "pin_name": "bus_data_out",
+        "pin_io": "output",
+        "ip": "ssn_pipeline_inst_4",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "pin_id": "IvXmrTEvN7sQ9e3N2_ID-79",
+        "pin_name": "U0_ssn_to_bus_data_in[3:0]",
+        "pin_io": "input",
+        "ip": "ssn_slave_inst_2",
+        "ip_type": "ssn_slave_interface"
+      }
+    ],
+    "ip_path": [
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-92",
+        "ip": "ssn_slave_inst_4",
+        "ip_type": "ssn_slave_interface"
+      },
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-148",
+        "ip": "ssn_pipeline_inst_9",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-68",
+        "ip": "ssn_pipeline_inst_4",
+        "ip_type": "ssn_pipeline"
+      },
+      {
+        "ip_id": "IvXmrTEvN7sQ9e3N2_ID-76",
+        "ip": "ssn_slave_inst_2",
+        "ip_type": "ssn_slave_interface"
+      }
+    ],
+    "order": {
+      "ssn_slave_inst_2": {
+        "type": "ssn_slave_interface",
+        "instance_name": "ssn_slave_inst_2",
+        "params": {}
+      },
+      "ssn_pipeline_inst_4": {
+        "type": "ssn_pipeline",
+        "instance_name": "ssn_pipeline_inst_4",
+        "params": {}
+      },
+      "ssn_pipeline_inst_9": {
+        "type": "ssn_pipeline",
+        "instance_name": "ssn_pipeline_inst_9",
+        "params": {}
+      },
+      "ssn_slave_inst_4": {
+        "type": "ssn_slave_interface",
+        "instance_name": "ssn_slave_inst_4",
+        "params": {}
+      }
+    },
+    "connections": {
+      "entry_pins": [
+        "U0_ssn_from_bus_data_out[3:0]"
+      ],
+      "exit_pins": [
+        "U0_ssn_to_bus_data_in[3:0]"
+      ]
+    },
+    "output_bus_width": 4
+  }
+}
